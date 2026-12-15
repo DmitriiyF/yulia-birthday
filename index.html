@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юлечка, твій День народження 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root { --rose:#d4467f; --rose-d:#a82a5c; --gold:#c9a24a; --ink:#2a1a22; --muted:#7a6670; --bg:#fff7f3; --card:#ffffff; --line:#f0dfe0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family: 'Nunito', sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; padding-bottom:110px; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; }
+
+  /* HERO */
+  .hero { position:relative; text-align:center; padding:64px 20px 56px; color:#fff; overflow:hidden;
+    background: radial-gradient(1200px 500px at 50% -10%, #ff8fb5 0%, transparent 60%), linear-gradient(160deg,#7d1c47 0%, #d4467f 55%, #f08a6b 100%); }
+  .hero::before, .hero::after { content:'✦'; position:absolute; color:rgba(255,255,255,.35); font-size:34px; animation: yb-tw 3.4s ease-in-out infinite; }
+  .hero::before { top:28px; left:12%; } .hero::after { bottom:34px; right:14%; animation-delay:1.2s; }
+  .hero small { display:block; font-weight:800; letter-spacing:.22em; text-transform:uppercase; font-size:12px; opacity:.9; margin-bottom:10px; }
+  .hero h1 { font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:clamp(36px,8vw,66px); margin:0 0 10px; line-height:1.08; text-shadow:0 4px 24px rgba(80,0,40,.35); }
+  .hero p { font-family:'Caveat', cursive; font-size:clamp(24px,4.4vw,32px); max-width:640px; margin:0 auto 22px; line-height:1.25; }
+  .hero .date { display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.5); border-radius:40px; padding:8px 20px; font-weight:800; letter-spacing:.04em; backdrop-filter: blur(4px); }
+  @keyframes yb-tw { 0%,100%{opacity:.2; transform:scale(.8) rotate(0)} 50%{opacity:.9; transform:scale(1.2) rotate(20deg)} }
+
+  .wrap { max-width:1120px; margin:0 auto; padding:0 16px; }
+  .how { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:-28px auto 8px; position:relative; z-index:2; }
+  .how div { background:#fff; border-radius:18px; padding:14px 16px; box-shadow:0 10px 30px rgba(120,30,70,.12); font-size:14px; font-weight:700; display:flex; gap:10px; align-items:center; }
+  .how b { font-size:24px; }
+
+  .sec-h { margin:48px 0 6px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .sec-h h2 { font-family:'Playfair Display', serif; font-style:italic; font-size:clamp(28px,5vw,40px); margin:0; color:var(--rose-d); }
+  .sec-h span { color:var(--muted); font-weight:600; font-size:15px; }
+  .note25 { background:#fff3d6; border:1px solid #f1d58a; color:#6b4e00; border-radius:14px; padding:10px 14px; font-size:14px; font-weight:600; margin:10px 0 20px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:22px; }
+  .card { background:var(--card); border-radius:24px; overflow:hidden; box-shadow:0 12px 36px rgba(120,30,70,.10); display:flex; flex-direction:column; border:2px solid transparent; transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .card:hover { transform:translateY(-3px); }
+  .card.on { border-color:var(--rose); box-shadow:0 14px 40px rgba(212,70,127,.28); }
+
+  .gal { position:relative; }
+  .strip { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; height:270px; background:#eee; }
+  .strip::-webkit-scrollbar { display:none; }
+  .strip img { flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align:center; }
+  .gal .cnt { position:absolute; right:12px; bottom:12px; background:rgba(20,8,14,.6); color:#fff; font-size:12px; font-weight:800; padding:3px 10px; border-radius:20px; }
+  .gal .nav { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; border:0; background:rgba(255,255,255,.88); font-size:18px; cursor:pointer; font-weight:800; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .gal .prev { left:10px; } .gal .next { right:10px; }
+  .badge { position:absolute; left:12px; top:12px; background:rgba(255,255,255,.92); color:var(--rose-d); font-weight:800; font-size:12px; padding:4px 12px; border-radius:20px; }
+  .badge.warn { background:#ffe3e3; color:#b3261e; }
+
+  .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .body h3 { font-family:'Playfair Display', serif; font-size:26px; margin:0; line-height:1.15; }
+  .sub { color:var(--muted); font-weight:700; font-size:13px; margin-top:2px; }
+  .vibe { font-size:15px; margin:0; }
+  .meta { display:grid; gap:4px; font-size:13.5px; color:#4b3a43; }
+  .meta div::first-letter { font-size:15px; }
+  .h4 { font-weight:800; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--rose-d); margin:4px 0 -4px; }
+  .dishes { list-style:none; padding:0; margin:0; display:grid; gap:6px; }
+  .dishes li { display:flex; justify-content:space-between; gap:10px; font-size:14px; background:#fff7f9; border-radius:12px; padding:7px 12px; }
+  .dishes li span { color:var(--muted); font-size:12.5px; display:block; }
+  .dishes li b { white-space:nowrap; color:var(--rose-d); font-size:13.5px; }
+  .info { border-radius:14px; padding:10px 14px; font-size:13.5px; }
+  .info.bd { background:#f4f0ff; color:#43307a; } .info.xm { background:#e9f6ee; color:#1f5a3a; }
+  .info b { display:block; margin-bottom:2px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; }
+  .links a { text-decoration:none; font-weight:800; font-size:13px; border:1.5px solid var(--line); border-radius:30px; padding:7px 14px; background:#fff; transition:.2s; }
+  .links a:hover { border-color:var(--rose); color:var(--rose-d); }
+
+  .add { margin-top:auto; border:0; cursor:pointer; border-radius:40px; padding:15px 22px; font-family:'Nunito', sans-serif; font-weight:800; font-size:16px; color:#fff;
+    background:linear-gradient(135deg,var(--rose),#ef7a5a); box-shadow:0 8px 20px rgba(212,70,127,.35); transition:.2s; }
+  .add:hover { transform:translateY(-1px); }
+  .card.on .add { background:#fff; color:var(--rose-d); box-shadow:inset 0 0 0 2px var(--rose); }
+
+  /* ACTIVITY */
+  .act .strip { height:190px; }
+  .act .price { font-weight:800; color:var(--rose-d); font-size:20px; }
+  .act .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { background:#fff7f9; border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700; }
+  .rate { color:#a9791c; font-weight:800; font-size:13px; }
+
+  /* CART */
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:50; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.94); backdrop-filter: blur(10px); border-top:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:12px; transform:translateY(110%); transition:transform .3s; }
+  .bar.show { transform:none; }
+  .bar p { margin:0; font-weight:800; font-size:15px; }
+  .bar p small { display:block; font-weight:600; color:var(--muted); font-size:12.5px; }
+  .btn { border:0; cursor:pointer; border-radius:40px; padding:13px 24px; font-family:'Nunito', sans-serif; font-weight:800; font-size:15px; color:#fff; background:linear-gradient(135deg,var(--rose),#ef7a5a); box-shadow:0 6px 16px rgba(212,70,127,.35); }
+  .btn.ghost { background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--line); }
+  .btn:disabled { opacity:.55; cursor:default; }
+
+  .ov { position:fixed; inset:0; z-index:100; background:rgba(40,10,25,.55); display:none; align-items:flex-end; justify-content:center; }
+  .ov.open { display:flex; }
+  .modal { background:#fff; width:100%; max-width:560px; max-height:92vh; overflow:auto; border-radius:26px 26px 0 0; padding:24px 22px 26px; animation: yb-up .3s ease; }
+  @keyframes yb-up { from{transform:translateY(40px); opacity:0} to{transform:none; opacity:1} }
+  .modal h3 { font-family:'Playfair Display', serif; font-style:italic; font-size:30px; margin:0 0 4px; color:var(--rose-d); }
+  .modal h5 { margin:16px 0 6px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .sel { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff7f9; border-radius:14px; padding:10px 14px; margin-bottom:6px; font-weight:700; }
+  .sel button { border:0; background:none; font-size:20px; cursor:pointer; color:#b3261e; }
+  .empty { color:var(--muted); font-size:14px; padding:4px 2px; }
+  .modal textarea { width:100%; min-height:90px; border:1.5px solid var(--line); border-radius:14px; padding:12px; font-family:'Caveat', cursive; font-size:22px; color:#1f2d6b; resize:vertical; outline:none; }
+  .modal textarea:focus { border-color:var(--rose); }
+  .acts { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .acts .btn { flex:1; min-width:150px; }
+  .done { text-align:center; padding:20px 4px; }
+  .done .big { font-size:64px; animation: yb-pop .6s ease; }
+  @keyframes yb-pop { 0%{transform:scale(.3)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+  .done p { font-family:'Caveat', cursive; font-size:28px; margin:8px 0; line-height:1.2; }
+
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:40px 16px 10px; }
+  @media (max-width:720px){ .how{grid-template-columns:1fr; margin-top:-22px;} .grid{grid-template-columns:1fr;} .strip{height:240px;} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <small>25 грудня · Київ</small>
+  <h1>Юлечка, з Днем народження! 🎂</h1>
+  <p>Я зібрав для тебе місця й активності. Тисни «+», обирай що до душі, і надсилай мені.</p>
+  <span class="date">🎁 Твій день, твій вибір</span>
+</header>
+
+<main class="wrap">
+  <div class="how">
+    <div><b>🍽</b> Обери ресторан (можна кілька)</div>
+    <div><b>🎨</b> Додай активність, яка сподобалась</div>
+    <div><b>💌</b> Натисни «Надіслати», і вибір прийде мені</div>
+  </div>
+
+  <div class="sec-h"><h2>Ресторани</h2><span>5 місць, де точно є що спробувати</span></div>
+  <div class="note25">⚠️ 25.12 це Різдво, тож стіл треба бронювати заздалегідь. У BAO і NAM того вечора різдвяні ужини, у карточках є деталі.</div>
+  <div class="grid" id="rest"></div>
+
+  <div class="sec-h"><h2>Активності</h2><span>сертифікати «для двох» на bodo.ua</span></div>
+  <div class="note25">ℹ️ Для кожної активності дату й час обираємо вже після сертифіката. Для двох позицій на 25.12 зараз немає вільних слотів, це відмічено в карточках.</div>
+  <div class="grid" id="acts"></div>
+</main>
+
+<footer>Зроблено з ❤️ спеціально для тебе</footer>
+
+<div class="bar" id="bar">
+  <p id="barTxt">Нічого не обрано<small></small></p>
+  <button class="btn" id="open">Переглянути й надіслати</button>
+</div>
+
+<div class="ov" id="ov">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const CONFIG = {
+  endpoint: 'https://script.google.com/macros/s/AKfycbwlbLpNIx8d2csW8BMeyPiCn7NMN_Dlf4DCQWEeNFpBLgM6aT-1MbczeaG2aRRZak0B/exec'
+};
+
+const RESTS = [
+  { id:'nam', name:'NĂM', tag:'В’єтнамська кухня · Велика Васильківська, 48', n:6,
+    vibe:'Вілла в стилі колоніального В’єтнаму: фрески, антикварні двері, великий бар і амфітеатр у залі. Від шефа Ектора Хіменеса-Браво.',
+    meta:['🕒 Пн–Чт 12–22 · Пт 12–23 · Сб–Нд 09–23','📞 +380 96 758 58 58'],
+    dishes:[['Дім сам з восьминогом','457 ₴','в тонкому тісті, соус каррі, ікра тобіко'],['Дім сам з гребінцем','465 ₴','вонтонне тісто, шиїтаке, чилі'],['Дім сам з крабом','667 ₴','тонке тісто, м’ясо краба і креветка'],['Торт YUZU NOËL (1,6 кг)','2905 ₴','гречаний мед, кардамон, крем із юдзу, ганаш'],['Різдвяний кошик на двох','7550 ₴','імператорська качка, немі, татакі, торт, ігристе. По передзамовленню']],
+    bday:'Про знижку чи тортик на ДР на сайті не вказано, треба уточнити по телефону. Власні торти від NĂM є (від 2050 ₴).',
+    xmas:'Christmas Evening 25.12 о 18:00: welcome drink, святкова кутя, DJ + саксофон, різдвяний вертеп. Ціну не знайшов, треба питати.',
+    links:[['Меню','https://expz.menu/56bf2c59-26ca-4ddb-bbd9-58fde7641980'],['Instagram','https://www.instagram.com/nam.kyiv/'],['Карта','https://www.google.com/maps/search/?api=1&query=NAM+ресторан+Велика+Васильківська+48+Київ'],['Бронь','https://nam.ua/kyiv/about/#about-reservation-form']] },
+
+  { id:'bao', name:'BAO', tag:'Сучасна азійська · Мечникова, 14/1', n:6,
+    vibe:'Цегла, оксамитові штори, червоні паперові ліхтарі й інсталяція з тарілок під стелею. Відкрита кухня за склом, довгі столи, драматичне світло.',
+    meta:['🕒 Нд–Чт 12–22 · Пт–Сб 12–23','📞 +380 67 693 98 98'],
+    dishes:[['Золотий рол з тар-тарами та ікрою','1375 ₴','золотий лист, подача на чорному камені'],['Чорний димсам з лобстером (3 шт)','680 ₴','чорне тісто'],['Рол з яловичиною, фуа-гра і спайсі юзу','1138 ₴','новинка'],['Качка по-пекінськи (половина)','2733 ₴','фірмова, млинці й овочі окремо'],['Кокосовий суп з лобстером','2197 ₴','кокос, лобстер, самбо']],
+    bday:'Знижок на ДР не знайшов. Є банкетне меню з декором столу і торти від BAO на замовлення (2500 ₴/кг). Умови уточнювати по телефону.',
+    xmas:'Christmas Dinner 25.12 о 18:30: welcome drink, куття від шефа, живий вокал, вертеп. До 100 гостей, потрібна передзапис.',
+    links:[['Меню','https://bao.ua/kyiv/'],['Instagram','https://www.instagram.com/bao.restaurant/'],['Карта','https://www.google.com/maps?q=50.436788,30.532703'],['Бронь','https://bao.ua/kyiv/']] },
+
+  { id:'citronelle', name:'Citronelle', tag:'Французька кухня · Б. Хмельницького, 23', n:6,
+    vibe:'Камерний зал з синіми стінами, гірчичним оксамитом, кришталевою люстрою й дзеркалами в позолоті. Окремо світла тераса зі скляною стіною. Wine Spectator, шампанське Pierre Morlet.',
+    meta:['🕒 Пн–Пт 09–23 · Сб–Нд 10–23','📞 +380 67 217 14 20','⭐ 4,6 у Google (806 відгуків)'],
+    dishes:[['Гребінці Рокфеллер','2200 ₴','шпинат, вершково-трюфельне масло'],['Ікра щуки','1280 ₴','на льоду, тости, шніт'],['Равлики','650 ₴','томати конкасе, прованське масло'],['Креп-Сюзетт','580 ₴','фламбе з Grand Marnier, апельсиновий сорбет'],['Лавандове крем-брюле','420 ₴','з медовим морозивом'],['Afternoon tea','3500 ₴','сендвічі, скони, десерти. 15:00–17:00']],
+    bday:'Знижок/тортика не знайшов, питання торта «з собою» уточнювати по телефону. Ціла серія шампанського в них навіть з етикеткою «Joyeux Anniversaire».',
+    xmas:'Інформації про 25.12 не знайшов. Працюють до 23:00, бронь тільки по телефону.',
+    links:[['Меню','https://citronelle.choiceqr.com/'],['Instagram','https://www.instagram.com/citronelle_restaurant_francais/'],['Карта','https://www.google.com/maps/place/Citronelle/@50.446057,30.5115394,17z/data=!4m6!3m5!1s0x40d4ce580da590f7:0x5ae6229623541167!8m2!3d50.446057!4d30.5115394'],['Сайт','https://citronelle.com.ua/']] },
+
+  { id:'vino', name:'Vino e Cucina', tag:'Італійська · Січових Стрільців, 82', n:6,
+    vibe:'Три зали: головний з балками й золотими люстрами, зал з дров’яною піччю та підземна енотека. Влітку зелена тераса з гірляндами. Колекція 1500+ вин, домашня паста.',
+    meta:['🕒 Щодня 08–23','📞 +380 44 499 14 13'],
+    dishes:[['Артишоки по-єврейськи','875 ₴','римська закуска, хрусткі'],['Баклажан зі страчателлою','715 ₴','запечений, з кремовим сиром'],['Восьминіг alla Luciana','1890 ₴','в неаполітанському томаті'],['Піца з грушею і горгонзолою','595 ₴','на заквасці'],['Яловичі щоки','785 ₴','томлені, з хрусткою картоплею']],
+    bday:'Знижок і тортика не знайшов, треба уточнювати по телефону. Є дегустації вин в енотеці, що чудово підходить під ДР.',
+    xmas:'Окремих івентів на 25.12 на сайті немає, на фейсбуці був пост про «Італійське Різдво». Бронювати заздалегідь.',
+    links:[['Меню (PDF)','https://famiglia.com.ua/wp-content/uploads/VeC_Menu_Ukr-15.pdf'],['Instagram','https://www.instagram.com/vino_e_cucina/'],['Карта','https://www.google.com/maps/place/VINO+e+CUCINA/@50.458232,30.4874159,15z/data=!4m6!3m5!1s0x40d4ce7b5869875f:0x2b70bbc6c6e7c73c!8m2!3d50.458232!4d30.4874159'],['Бронь','https://famiglia.com.ua/vino-e-cucina/']] },
+
+  { id:'chapter', name:'CHAPTER', tag:'Європейська · Верхній Вал, 10, Поділ', n:6,
+    vibe:'Бордові стіни, бежеві дивани, тепле світло, люстри й світна вивіска-кільце з квітами. Затишно, музика й перформанси по тижню.',
+    meta:['🕒 Щодня 10–22','📞 +380 96 866 23 23','⭐ 4,7 у Google (1097 відгуків)'],
+    dishes:[['Качка Веллінгтон','925 ₴','фуа-гра, груша, грибне жу'],['Піца з в’яленою качкою і грушею','649 ₴','вершкова основа, пармезан'],['Тартар з в’яленої качки','599 ₴','соус тоннато, чіабата з паприкою'],['Аньолотті з телячими щічками','545 ₴','грибне жу'],['Фондан із солоною карамеллю','435 ₴','хіт у відгуках']],
+    bday:'Про знижку/торт на ДР нічого не знайшов, питати в Instagram Direct або по телефону.',
+    xmas:'Окремої програми на 25.12 не знайшов, працюють до 22:00. Місць обмаль, бронь у Direct.',
+    links:[['Меню','https://expz.menu/0fe6f42a-cc48-4be6-8024-8bb27594a90a'],['Instagram','https://www.instagram.com/chapter.kyiv/'],['Карта','https://www.google.com/maps/place/CHAPTER+Kyiv/@50.4642226,30.5101548,17z/data=!3m1!4b1!4m6!3m5!1s0x40d4cf8a8b63cb9b:0x5440b0d87957d70f!8m2!3d50.4642226!4d30.5101548'],['Бронь','https://app.takeuseat.in.ua/novella']] }
+];
+
+const ACTS = [
+  { id:'tir', n:1, name:'Пневматичний тир для двох', price:'2100 ₴', dur:'1,5 год', rate:'4,96 · 1 398 відгуків',
+    where:'Бліндаж · вул. Преображенська, 4 (Солом’янка)', desc:'Пістолет, штурмова гвинтівка з інтерактивним екраном, лук або арбалет. По 104 постріли кожному, інструктаж, окуляри.',
+    note:'Запис Ср–Нд 11:00–17:30. Пн–Вт вихідні. 25.12 (пт) працює.', url:'https://www.bodo.ua/ua/go/pnevmatychnyy-tyr-2-po-104-postrily-15-hod-103029/' },
+  { id:'bil', n:2, name:'Майстер-клас більярду для двох', price:'700 ₴', dur:'1 год', rate:'4,96 · 418 відгуків',
+    where:'Школа більярду · вул. Фізкультури, 1 (м. Олімпійська)', desc:'Індивідуальне заняття з тренером: стійка, кий, базові удари. Англійський більярд, пул або піраміда на вибір.',
+    note:'Запис Пн–Сб 10:00–17:00. Найбюджетніший варіант.', url:'https://www.bodo.ua/ua/go/mayster-klas-bilyardu-2-1-hod-34310/' },
+  { id:'parf', n:3, name:'Парфумерна дегустація для двох', price:'3300 ₴', dur:'1,5 год', rate:'5,00 · 23 відгуки',
+    where:'Be Craft · вул. Софіївська, 6 (м. Майдан Незалежності)', desc:'Підбір ароматів під смаки, персональний парфумерний гардероб, 4 тестери по 3 мл кожному та презентаційний аромат на пам’ять.',
+    note:'Запис щодня 10:00–18:30.', url:'https://www.bodo.ua/ua/go/parfumerna-dehustatsiya-2-15-hod-103289/' },
+  { id:'epox', n:4, name:'Картина з епоксидної смоли для двох', price:'3600 ₴', dur:'2 год', rate:'5,00 · 225 відгуків',
+    where:'Isaeva Gallery · вул. Володимирська, 18 (м. Золоті ворота)', desc:'Груповий майстер-клас: смола, фарби, пігменти, глітери. Створюєте власну картину 30 см, вона сохне до 3 днів у студії.',
+    note:'Фіксовані сесії. Станом на 15.12 були лише 16.12 і 22.12, на 25.12 слотів немає (можуть з’явитись).', warn:true, url:'https://www.bodo.ua/ua/go/stvorennya-kartyny-z-epoksydnoyi-smoly-2-2-hod-104663/' },
+  { id:'paint', n:5, name:'Живопис і вино для двох', price:'3200 ₴', dur:'3 год', rate:'4,96 · 130 відгуків',
+    where:'Isaeva Gallery · вул. Володимирська, 18 (м. Золоті ворота)', desc:'Теорія кольору, полотно 30×40, акрил або олія, по 2 келихи вина кожному та смаколики. Групове заняття до 8 осіб.',
+    note:'Фіксовані сесії. Зараз є лише 26.12 о 18:00, на 25.12 слота немає.', warn:true, url:'https://www.bodo.ua/ua/go/zhyvopys-i-vyno-2-3-hod-103256/' },
+  { id:'pist', n:6, name:'Стрільба з пістолета для двох', price:'5700 ₴', dur:'1 год', rate:'4,98 · 313 відгуків',
+    where:'ART Bullet · вул. О. Дашкевича, 20-А (м. Чернігівська)', desc:'Інструктаж і по 50 пострілів: 25 з GLOCK 17/19 (9×19) та 25 з GLOCK 21 (.45). Від 18 років.',
+    note:'Запис щодня 10:00–18:00.', url:'https://www.bodo.ua/ua/go/strilba-z-pistoleta-2-po-50-postriliv-1-hod-103171/' },
+  { id:'dj', n:7, name:'Майстер-клас DJ на вінілі для двох', price:'3600 ₴', dur:'2 год', rate:'4,90 · 70 відгуків',
+    where:'PRODJ School · вул. Воздвиженська, 22 (м. Контрактова площа)', desc:'Історія скретчингу, робота з обладнанням, базові елементи на вінілі й практика з діджеєм.',
+    note:'Запис Пн–Чт 14–19, Пт–Сб 12–14. Нд вихідний.', url:'https://www.bodo.ua/ua/go/mayster-klas-dj-na-vinili-2-2-hod-103160/' }
+];
+
+const $ = s => document.querySelector(s);
+const state = JSON.parse(localStorage.getItem('yb_sel') || '{"r":[],"a":[]}');
+const save = () => localStorage.setItem('yb_sel', JSON.stringify(state));
+
+function gal(dir, n, badge, warn) {
+  let imgs = '';
+  for (let i = 1; i <= n; i++) imgs += `<img loading="lazy" src="img/${dir}/${i}.jpg" alt="">`;
+  const arrows = n > 1 ? `<button class="nav prev" data-d="-1" aria-label="Назад">‹</button><button class="nav next" data-d="1" aria-label="Далі">›</button><span class="cnt">1 / ${n}</span>` : '';
+  return `<div class="gal"><div class="strip">${imgs}</div>${arrows}${badge ? `<span class="badge ${warn ? 'warn' : ''}">${badge}</span>` : ''}</div>`;
+}
+
+function renderRests() {
+  $('#rest').innerHTML = RESTS.map(r => `
+    <article class="card" data-k="r" data-id="${r.id}">
+      ${gal(r.id, r.n, '🍽 ' + r.name)}
+      <div class="body">
+        <div><h3>${r.name}</h3><div class="sub">${r.tag}</div></div>
+        <p class="vibe">${r.vibe}</p>
+        <div class="meta">${r.meta.map(m => `<div>${m}</div>`).join('')}</div>
+        <div class="h4">Що цікавого в меню</div>
+        <ul class="dishes">${r.dishes.map(d => `<li><div>${d[0]}<span>${d[2]}</span></div><b>${d[1]}</b></li>`).join('')}</ul>
+        <div class="info bd"><b>🎂 День народження</b>${r.bday}</div>
+        <div class="info xm"><b>🎄 25 грудня</b>${r.xmas}</div>
+        <div class="links">${r.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>
+        <button class="add"></button>
+      </div>
+    </article>`).join('');
+}
+
+function renderActs() {
+  $('#acts').innerHTML = ACTS.map(a => `
+    <article class="card act" data-k="a" data-id="${a.id}">
+      ${gal('act', 0, '', false).replace('<div class="strip"></div>', `<div class="strip"><img loading="lazy" src="img/act/${a.n}.jpg" alt=""></div>`)}
+      <div class="body">
+        <div><h3>${a.name}</h3><div class="sub">📍 ${a.where}</div></div>
+        <div class="chips"><span class="price">${a.price}</span><span class="chip">⏱ ${a.dur}</span><span class="chip rate">★ ${a.rate}</span></div>
+        <p class="vibe">${a.desc}</p>
+        <div class="info ${a.warn ? '' : 'xm'}" ${a.warn ? 'style="background:#ffe9e9;color:#8a1c14"' : ''}>${a.warn ? '⚠️ ' : '🗓 '}${a.note}</div>
+        <div class="links"><a href="${a.url}" target="_blank" rel="noopener">Сторінка на bodo.ua</a></div>
+        <button class="add"></button>
+      </div>
+    </article>`).join('');
+}
+
+function sync() {
+  document.querySelectorAll('.card').forEach(c => {
+    const list = state[c.dataset.k], on = list.includes(c.dataset.id);
+    c.classList.toggle('on', on);
+    c.querySelector('.add').textContent = on ? '✓ В кошику (натисни, щоб прибрати)' : (c.dataset.k === 'r' ? '＋ Хочу сюди' : '＋ Хочу це');
+  });
+  const r = state.r.length, a = state.a.length, bar = $('#bar');
+  bar.classList.toggle('show', r + a > 0);
+  $('#barTxt').innerHTML = `🍽 ${r} · 🎨 ${a}<small>${r + a ? 'Обрано бажань: ' + (r + a) : ''}</small>`;
+  save();
+}
+
+document.addEventListener('click', e => {
+  const nav = e.target.closest('.nav');
+  if (nav) {
+    const s = nav.parentElement.querySelector('.strip');
+    s.scrollBy({ left: s.clientWidth * +nav.dataset.d, behavior: 'smooth' });
+    return;
+  }
+  const add = e.target.closest('.add');
+  if (add) {
+    const c = add.closest('.card'), list = state[c.dataset.k], i = list.indexOf(c.dataset.id);
+    i >= 0 ? list.splice(i, 1) : list.push(c.dataset.id);
+    sync();
+  }
+});
+document.addEventListener('scroll', e => {
+  const s = e.target;
+  if (s.classList && s.classList.contains('strip')) {
+    const cnt = s.parentElement.querySelector('.cnt');
+    if (cnt) cnt.textContent = (Math.round(s.scrollLeft / s.clientWidth) + 1) + ' / ' + s.children.length;
+  }
+}, true);
+
+const nameOf = (k, id) => (k === 'r' ? RESTS : ACTS).find(x => x.id === id).name;
+
+function openCart() {
+  const row = (k, id) => `<div class="sel"><span>${nameOf(k, id)}</span><button data-k="${k}" data-id="${id}" aria-label="Прибрати">✕</button></div>`;
+  $('#modal').innerHTML = `
+    <h3>Твої бажання 💌</h3>
+    <h5>Ресторани</h5>${state.r.map(id => row('r', id)).join('') || '<div class="empty">Ще нічого, додай із картинок вище</div>'}
+    <h5>Активності</h5>${state.a.map(id => row('a', id)).join('') || '<div class="empty">Ще нічого</div>'}
+    <h5>Коментар (необов’язково)</h5>
+    <textarea id="cm" placeholder="Що ще хочеш, з ким, коли зручно..."></textarea>
+    <div class="acts"><button class="btn ghost" id="close">Назад</button><button class="btn" id="send">Надіслати 🎁</button></div>`;
+  $('#ov').classList.add('open');
+}
+$('#open').onclick = openCart;
+$('#ov').addEventListener('click', e => {
+  if (e.target.id === 'ov' || e.target.id === 'close') { $('#ov').classList.remove('open'); return; }
+  const rm = e.target.closest('.sel button');
+  if (rm) { const l = state[rm.dataset.k]; l.splice(l.indexOf(rm.dataset.id), 1); sync(); openCart(); return; }
+  if (e.target.id === 'send') send();
+});
+
+function send() {
+  const btn = $('#send');
+  if (!state.r.length && !state.a.length) { btn.textContent = 'Спочатку щось обери 🙂'; return; }
+  btn.disabled = true; btn.textContent = 'Надсилаю…';
+  const actName = id => { const a = ACTS.find(x => x.id === id); return `${a.name} (${a.price})`; };
+  const payload = {
+    type: 'birthday',
+    restaurants: state.r.map(id => nameOf('r', id)).join('; '),
+    activities: state.a.map(actName).join('; '),
+    comment: ($('#cm').value || '').trim(),
+    total: state.r.length + state.a.length
+  };
+  fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then(() => {
+      $('#modal').innerHTML = `<div class="done"><div class="big">🎉</div><p>Дякую, Юлечка!</p><p style="font-size:24px;color:#7a6670">Твій вибір вже в мене. Скоро все забронюю ❤️</p><div class="acts"><button class="btn" id="close">Закрити</button></div></div>`;
+      state.r = []; state.a = []; sync();
+    })
+    .catch(() => { btn.disabled = false; btn.textContent = 'Не вийшло, спробуй ще раз'; });
+}
+
+renderRests(); renderActs(); sync();
+</script>
+</body>
+</html>
