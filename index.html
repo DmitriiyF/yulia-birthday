@@ -469,5 +469,431 @@ function send() {
 
 renderRests(); renderActs(); sync();
 </script>
+<!-- GAME -->
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+<div id="PolarCatchSanta" class="overlay"
+  data-bg-play="https://playtana.com/uploads-playtana/assetsuntfacebookevent/bg-play.webp"
+  data-fall-gold="https://playtana.com/uploads-playtana/assetsuntfacebookevent/coin-gold.webp"
+  data-fall-green="https://playtana.com/uploads-playtana/assetsuntfacebookevent/coin-green.webp"
+  data-coin-gc="https://playtana.com/uploads-playtana/modals/Other/plt-coins.svg"
+  data-coin-sc="https://playtana.com/uploads-playtana/modals/Other/plt-entries.svg"
+  data-coin-fp="https://playtana.com/uploads-playtana/modals/Other/plt-fp.svg"
+  data-close="https://playtana.com/uploads-playtana/modals/Other/plt-close.svg"
+  data-progress="https://playtana.com/uploads-playtana/assetsuntfacebookevent/progress.webp"
+  data-santa="https://playtana.com/uploads-playtana/assetsuntfacebookevent/santa.webp?v=1"
+  style="--overlay-opacity: 0.8;">
+  <div class="popup">
+    <div class="bg" aria-hidden="true"><img class="bg-photo" alt=""><span class="bg-shade"></span><span class="bg-snow"></span></div>
+    <div class="screen screen-play visible">
+      <button class="close js-close" name="close" type="button" aria-label="Close" style="top: 16px; right: 16px; width: 24px; height: 24px;"><img class="js-close-img" alt="close"></button>
+      <h1 class="pp-title">Поймай Санту!</h1>
+      <p class="pp-sub">Жми «Фото», когда Санта в рамке. Нужно 3 удачных кадра!</p>
+      <div class="progress" aria-hidden="true"><img class="p-off" data-role="p-off" alt=""><img class="p-on" data-role="p-on" alt=""></div>
+      <div class="sky" data-role="sky">
+        <div class="santa" data-role="santa"><span class="sx"><img class="sx-img js-santa" alt="" aria-hidden="true"><b class="sx-ph" aria-hidden="true">🎅</b></span></div>
+        <div class="frame" data-role="frame"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="cross"></span><span class="rec"></span></div>
+        <span class="shutter" data-role="shutter"></span>
+        <span class="note" data-role="note"></span>
+      </div>
+      <button class="btn-snap" data-role="snap-btn" type="button">ФОТО!</button>
+    </div>
+    <div class="screen screen-win">
+      <button class="close js-close" name="close" type="button" aria-label="Close" style="top: 16px; right: 16px; width: 24px; height: 24px;"><img class="js-close-img" alt="close"></button>
+      <div class="pola-stage" aria-hidden="true">
+        <img class="stage-bg" data-role="stage-bg" alt="">
+        <span class="stage-shade"></span>
+        <div class="pola p1"><div class="pic"><span class="sx"><img class="sx-img js-santa" alt="" aria-hidden="true"><b class="sx-ph" aria-hidden="true">🎅</b></span></div><span class="cap">САНТА</span></div>
+        <div class="pola p3"><div class="pic"><span class="sx"><img class="sx-img js-santa" alt="" aria-hidden="true"><b class="sx-ph" aria-hidden="true">🎅</b></span></div><span class="cap">САНТА</span></div>
+        <div class="pola p2"><div class="pic"><span class="sx"><img class="sx-img js-santa" alt="" aria-hidden="true"><b class="sx-ph" aria-hidden="true">🎅</b></span></div><span class="cap">САНТА</span></div>
+      </div>
+      <p class="win-flavor" id="x">УРА!</p>
+      <p class="win-title">Ты лучший фотограф! 📸</p>
+      <p class="win-sub">Санта пойман. А теперь выбирай, как будем отмечать твой день.</p>
+      <button class="btn-cta" data-role="cta" type="button">Перейти к выбору</button>
+    </div>
+    <span class="flash" aria-hidden="true"></span>
+  </div>
+</div>
+<style>
+  #PolarCatchSanta, #PolarCatchSanta *, #PolarCatchSanta *:before, #PolarCatchSanta *:after { box-sizing: border-box; font-family: 'Urbanist', 'Nunito', sans-serif; font-variant-numeric: lining-nums; color: #fff; }
+  #PolarCatchSanta.overlay { position: fixed; inset: 0; z-index: 20005; height: 100svh; display: flex; align-items: center; justify-content: center; padding: 15px; overflow: auto; scrollbar-width: none; background: rgba(0, 0, 0, var(--overlay-opacity, 0.8)); }
+  #PolarCatchSanta .popup { position: relative; flex: 0 0 auto; width: 100%; max-width: 360px; height: 480px; max-height: 480px; border-radius: 16px; overflow: hidden; background: #070b14; animation: pcsBoxAppear 0.24s ease-out both; }
+  #PolarCatchSanta .screen { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s ease, visibility 0.35s ease; }
+  #PolarCatchSanta .screen.visible { opacity: 1; visibility: visible; pointer-events: auto; }
+  #PolarCatchSanta .close { position: absolute; z-index: 12; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; cursor: pointer; }
+  #PolarCatchSanta .close img { display: block; width: 100%; height: 100%; }
+  #PolarCatchSanta .popup.is-playing .close { opacity: 0; visibility: hidden; pointer-events: none; }
+  #PolarCatchSanta .bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  #PolarCatchSanta .bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #PolarCatchSanta .bg-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 9, 22, 0.62) 0%, rgba(4, 9, 22, 0.18) 38%, rgba(4, 9, 22, 0) 62%, rgba(4, 9, 22, 0.35) 100%); }
+  #PolarCatchSanta .bg-snow { position: absolute; inset: 0; }
+  #PolarCatchSanta .flake { position: absolute; top: -10px; border-radius: 50%; background: #fff; animation: pcsSnow linear infinite; }
+  #PolarCatchSanta .pp-title { position: absolute; top: 22px; left: 24px; right: 24px; margin: 0; text-align: center; font-weight: 800; font-size: 28px; line-height: 34px; text-transform: uppercase; letter-spacing: 0.01em; text-shadow: 0 0 18px rgba(254, 61, 16, 0.55), 0 2px 0 rgba(0, 0, 0, 0.5); }
+  #PolarCatchSanta .pp-sub { position: absolute; top: 62px; left: 40px; right: 40px; margin: 0; text-align: center; font-weight: 500; font-size: 14px; line-height: 18px; color: #B3E4DA; }
+  #PolarCatchSanta .win-flavor { position: absolute; top: 234px; left: 0; right: 0; margin: 0; text-align: center; font-weight: 800; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #49C2A4; }
+  #PolarCatchSanta .win-sub { position: absolute; top: 254px; left: 40px; right: 40px; margin: 0; text-align: center; font-weight: 500; font-size: 14px; line-height: 18px; color: #B3E4DA; }
+  #PolarCatchSanta .screen-win { background: linear-gradient(180deg, #0a1426 0%, #070b14 60%, #0b0907 100%); }
+  #PolarCatchSanta .offer-wrap { position: absolute; top: 286px; left: 40px; width: 280px; height: 84px; }
+  #PolarCatchSanta .rarity { position: absolute; top: 0; left: 50%; z-index: 2; transform: translateX(-50%); padding: 0 14px; height: 22px; border-radius: 999px; font-weight: 800; font-size: 12px; line-height: 22px; letter-spacing: 0.1em; white-space: nowrap; color: #3a1600; background: linear-gradient(180deg, #ffe08a 0%, #ff9a3c 100%); box-shadow: 0 2px 10px rgba(255, 154, 60, 0.55); }
+  #PolarCatchSanta .offer { position: absolute; top: 11px; left: 0; right: 0; display: flex; align-items: stretch; height: 64px; padding-top: 6px; border: 1px solid #49C2A4; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #000000 0%, #1A4C41 100%); }
+  #PolarCatchSanta .cell { display: flex; flex: 1 0 0; min-width: 0; align-items: center; justify-content: center; gap: 4px; padding: 0 8px; overflow: hidden; }
+  #PolarCatchSanta .cell-alt { background: rgba(255, 255, 255, 0.08); }
+  #PolarCatchSanta .cell-fp { display: none; background: none; }
+  #PolarCatchSanta .offer.has-fp .cell-fp { display: flex; }
+  #PolarCatchSanta .offer.has-fp .sum { font-size: 17px; }
+  #PolarCatchSanta .offer.has-fp .coin { width: 22px; height: 22px; }
+  #PolarCatchSanta .coin { display: block; width: 28px; height: 28px; flex: none; object-fit: contain; }
+  #PolarCatchSanta .sum { font-weight: 700; font-size: 22px; line-height: 28px; text-transform: uppercase; white-space: nowrap; }
+  #PolarCatchSanta .btn-cta { position: absolute; top: 392px; left: 40px; width: 280px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 24px; border: 1px solid #FE5733; border-radius: 999px; background: #FE3D10; box-shadow: 0 4px 24px 0 rgba(254, 61, 16, 0.4); font-weight: 700; font-size: 16px; line-height: 20px; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+  #PolarCatchSanta .btn-cta:active { transform: translateY(1px); }
+  #PolarCatchSanta .btn-cta s { font-weight: 500; font-size: 13px; opacity: 0.6; }
+  #PolarCatchSanta .screen-win .win-flavor, #PolarCatchSanta .screen-win .win-sub, #PolarCatchSanta .screen-win .offer-wrap, #PolarCatchSanta .screen-win .btn-cta { opacity: 0; transform: translateY(12px); }
+  #PolarCatchSanta .screen-win.visible .win-flavor, #PolarCatchSanta .screen-win.visible .win-sub, #PolarCatchSanta .screen-win.visible .offer-wrap, #PolarCatchSanta .screen-win.visible .btn-cta { animation: pcsRise 0.44s cubic-bezier(.2, .9, .3, 1) forwards; }
+  #PolarCatchSanta .screen-win.visible .win-sub { animation-delay: 0.1s; }
+  #PolarCatchSanta .screen-win.visible .offer-wrap { animation-delay: 0.25s; }
+  #PolarCatchSanta .screen-win.visible .btn-cta { animation-delay: 0.32s; }
+  #PolarCatchSanta .win-title { position: absolute; top: 262px; left: 20px; right: 20px; margin: 0; text-align: center; font-weight: 800; font-size: 25px; line-height: 32px; text-shadow: 0 0 18px rgba(254, 61, 16, 0.55); }
+  #PolarCatchSanta .win-sub { top: 306px; font-size: 15px; line-height: 20px; }
+  #PolarCatchSanta .btn-cta { top: 392px; text-transform: none; font-size: 17px; }
+  #PolarCatchSanta .screen-win .win-title { opacity: 0; transform: translateY(12px); }
+  #PolarCatchSanta .screen-win.visible .win-title { animation: pcsRise 0.44s cubic-bezier(.2, .9, .3, 1) 0.15s forwards; }
+  #PolarCatchSanta .flash { position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; margin: -280px 0 0 -280px; z-index: 8; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 190, 120, 0.5) 28%, rgba(254, 61, 16, 0) 62%); }
+  #PolarCatchSanta .flash.show { animation: pcsFlash 0.6s ease-out forwards; }
+  #PolarCatchSanta .fall-coin { position: absolute; top: -50px; z-index: 9; pointer-events: none; opacity: 0; animation: pcsCoinFall 2.2s ease-in forwards; }
+  @keyframes pcsBoxAppear { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+  @keyframes pcsRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pcsFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pcsSnow { 0% { transform: translate(0, 0); } 50% { transform: translate(14px, 250px); } 100% { transform: translate(-6px, 500px); } }
+  @keyframes pcsFlash { 0% { opacity: 0; transform: scale(0.4); } 20% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes pcsCoinFall { 0% { opacity: 0; transform: translateY(0) rotate(0deg) scaleX(1); } 10% { opacity: 1; } 35% { transform: translateY(150px) rotate(100deg) scaleX(0.4); } 60% { transform: translateY(290px) rotate(200deg) scaleX(1); } 100% { opacity: 0; transform: translateY(470px) rotate(330deg) scaleX(0.5); } }
+  @keyframes pcsTap { 0%, 100% { transform: translateY(0) scale(1); opacity: 1; } 45% { transform: translateY(6px) scale(0.92); opacity: 0.7; } 60% { opacity: 1; } }
+  @media (max-width: 390px) { #PolarCatchSanta .popup { max-width: 100%; } }
+  @media (max-height: 520px) { #PolarCatchSanta.overlay { align-items: flex-start; } }
+  @media (prefers-reduced-motion: reduce) { #PolarCatchSanta *, #PolarCatchSanta *:before, #PolarCatchSanta *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+  #PolarCatchSanta .progress { position: absolute; top: 102px; left: 119px; width: 122px; height: 42px; }
+  #PolarCatchSanta .progress img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+  #PolarCatchSanta .progress .p-off { filter: grayscale(1) brightness(1.05) contrast(0.9); }
+  #PolarCatchSanta .progress .p-on { clip-path: inset(0 100% 0 0); transition: clip-path 0.4s ease; }
+  #PolarCatchSanta .sky { position: absolute; top: 150px; left: 20px; width: 320px; height: 263px; overflow: hidden; border: 2px solid rgba(73, 194, 164, 0.7); border-radius: 16px; background: rgba(4, 10, 26, 0.38); box-shadow: 0 0 22px rgba(73, 194, 164, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.35); touch-action: manipulation; cursor: crosshair; }
+  #PolarCatchSanta .santa { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; z-index: 2; pointer-events: none; will-change: transform; }
+  #PolarCatchSanta .sx { position: relative; display: block; width: 100%; height: 100%; transform: scaleX(var(--dir, 1)); }
+  #PolarCatchSanta .sx-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+  #PolarCatchSanta .sx.has-img .sx-img { opacity: 1; }
+  #PolarCatchSanta .sx-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; font-weight: 400; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+  #PolarCatchSanta .sx.has-img .sx-ph { display: none; }
+  #PolarCatchSanta .frame { position: absolute; left: 98px; top: 80px; width: 120px; height: 100px; z-index: 3; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 6px; pointer-events: none; transition: box-shadow 0.15s ease, border-color 0.15s ease; }
+  #PolarCatchSanta .frame i { position: absolute; width: 22px; height: 22px; border: 0 solid #fff; transition: border-color 0.15s ease; }
+  #PolarCatchSanta .frame .c1 { left: -3px; top: -3px; border-left-width: 3px; border-top-width: 3px; border-top-left-radius: 6px; }
+  #PolarCatchSanta .frame .c2 { right: -3px; top: -3px; border-right-width: 3px; border-top-width: 3px; border-top-right-radius: 6px; }
+  #PolarCatchSanta .frame .c3 { left: -3px; bottom: -3px; border-left-width: 3px; border-bottom-width: 3px; border-bottom-left-radius: 6px; }
+  #PolarCatchSanta .frame .c4 { right: -3px; bottom: -3px; border-right-width: 3px; border-bottom-width: 3px; border-bottom-right-radius: 6px; }
+  #PolarCatchSanta .frame .cross { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; opacity: 0.7; background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat, linear-gradient(#fff, #fff) center / 2px 100% no-repeat; }
+  #PolarCatchSanta .frame .rec { position: absolute; right: 8px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #FE3D10; animation: pcsBlink 1s steps(2, jump-none) infinite; }
+  #PolarCatchSanta .frame.is-lock { border-color: #49C2A4; box-shadow: 0 0 0 2px rgba(73, 194, 164, 0.35), 0 0 22px rgba(73, 194, 164, 0.75), inset 0 0 18px rgba(73, 194, 164, 0.25); }
+  #PolarCatchSanta .frame.is-lock i { border-color: #49C2A4; }
+  #PolarCatchSanta .frame.is-miss { animation: pcsShake 0.35s ease-in-out; }
+  #PolarCatchSanta .frame.is-miss i { border-color: #FE3D10; }
+  #PolarCatchSanta .shutter { position: absolute; inset: 0; z-index: 5; background: #fff; opacity: 0; pointer-events: none; }
+  #PolarCatchSanta .shutter.is-on { animation: pcsShutter 0.4s ease-out; }
+  #PolarCatchSanta .note { position: absolute; left: 0; right: 0; top: 14px; z-index: 6; text-align: center; font-weight: 800; font-size: 14px; line-height: 18px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; pointer-events: none; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
+  #PolarCatchSanta .note.is-on { animation: pcsNote 0.9s ease-out; }
+  #PolarCatchSanta .btn-snap { position: absolute; top: 424px; left: 80px; width: 200px; height: 40px; border: 1px solid #FE5733; border-radius: 999px; background: #FE3D10; box-shadow: 0 4px 24px 0 rgba(254, 61, 16, 0.4); font-weight: 800; font-size: 16px; line-height: 20px; letter-spacing: 0.08em; cursor: pointer; }
+  #PolarCatchSanta .btn-snap:active { transform: translateY(1px); }
+  #PolarCatchSanta .pola-stage { position: absolute; top: 0; left: 0; width: 360px; height: 236px; z-index: 1; overflow: hidden; background: #070b14; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
+  #PolarCatchSanta .stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #PolarCatchSanta .stage-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 9, 22, 0.35) 0%, rgba(4, 9, 22, 0.1) 50%, rgba(4, 9, 22, 0.3) 100%); }
+  #PolarCatchSanta .pola { position: absolute; width: 96px; height: 120px; padding: 7px 7px 0; border-radius: 4px; background: #fff; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55); opacity: 0; }
+  #PolarCatchSanta .pola .pic { position: relative; width: 82px; height: 84px; overflow: hidden; background: linear-gradient(180deg, #0e2447 0%, #2e5d8f 100%); }
+  #PolarCatchSanta .pola .pic .sx-ph { font-size: 46px; }
+  #PolarCatchSanta .pola .cap { display: block; text-align: center; font-weight: 800; font-size: 10px; line-height: 26px; letter-spacing: 0.14em; color: #1a2a44; }
+  #PolarCatchSanta .shot { position: absolute; left: 0; top: 0; width: 360px; height: 480px; transform-origin: 0 0; }
+  #PolarCatchSanta .shot-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #PolarCatchSanta .shot-tint { position: absolute; inset: 0; background: rgba(4, 10, 26, 0.38); }
+  #PolarCatchSanta .shot-santa { position: absolute; width: 80px; height: 80px; }
+  #PolarCatchSanta .shot-santa img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+  #PolarCatchSanta .shot-santa b { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 46px; line-height: 1; font-weight: 400; }
+  #PolarCatchSanta .pola.p1 { left: 36px; top: 62px; transform: rotate(-9deg); }
+  #PolarCatchSanta .pola.p2 { left: 132px; top: 34px; z-index: 2; transform: rotate(2deg); }
+  #PolarCatchSanta .pola.p3 { left: 228px; top: 62px; transform: rotate(8deg); }
+  #PolarCatchSanta .screen-win.visible .pola { animation: pcsDrop 0.5s cubic-bezier(.3, 1.3, .5, 1) forwards; }
+  #PolarCatchSanta .screen-win.visible .pola.p1 { animation-delay: 0.15s; }
+  #PolarCatchSanta .screen-win.visible .pola.p3 { animation-delay: 0.4s; }
+  #PolarCatchSanta .screen-win.visible .pola.p2 { animation-delay: 0.65s; }
+  @keyframes pcsBlink { 0% { opacity: 1; } 100% { opacity: 0.15; } }
+  @keyframes pcsShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  @keyframes pcsShutter { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+  @keyframes pcsNote { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: translateY(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
+  @keyframes pcsDrop { from { opacity: 0; margin-top: -40px; } to { opacity: 1; margin-top: 0; } }
+</style>
+<script>
+(function () {
+  var TOTAL = 3;
+  var LIT_INSET = [100, 66.4, 33.7, 0];
+  var SKY_W = 316;
+  var FR = { x: 98, y: 80, w: 120, h: 100 };
+  var FLAVORS = ['САНТА ПОЙМАН!', 'ЕСТЬ КАДР!', 'ИДЕАЛЬНЫЙ КАДР!', 'УЛЫБНИСЬ, САНТА!'];
+
+  function init() {
+    var root = document.getElementById('PolarCatchSanta');
+    if (!root) return;
+    if (root.dataset.init === '1') return;
+    root.dataset.init = '1';
+    try { if (sessionStorage.getItem('yb_game')) { root.remove(); return; } } catch (e) {}
+    document.body.style.overflow = 'hidden';
+
+    var d = root.dataset;
+    var popup = root.querySelector('.popup');
+    var screenPlay = root.querySelector('.screen-play');
+    var screenWin = root.querySelector('.screen-win');
+    var flash = root.querySelector('.flash');
+    var cta = root.querySelector('[data-role=cta]');
+    var closeButtons = Array.prototype.slice.call(root.querySelectorAll('.js-close'));
+    var isPlaying = false;
+    var timers = [];
+
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clearTimers() { timers.forEach(function (t) { clearTimeout(t); }); timers = []; }
+    function preload(src) { if (!src) return; var i = new Image(); i.src = src; }
+    function hideBroken(img) { img.addEventListener('error', function () { img.style.display = 'none'; }); }
+    function q(sel) { return root.querySelector(sel); }
+
+    function buildSnow() {
+      var snow = q('.bg-snow');
+      for (var i = 0; i < 26; i++) {
+        var f = document.createElement('span');
+        var size = 2 + Math.random() * 2.5;
+        f.className = 'flake';
+        f.style.left = (Math.random() * 100) + '%';
+        f.style.width = size + 'px';
+        f.style.height = size + 'px';
+        f.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+        f.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
+        f.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+        snow.appendChild(f);
+      }
+    }
+
+    function spawnCoins() {
+      Array.prototype.slice.call(popup.querySelectorAll('.fall-coin')).forEach(function (c) { c.remove(); });
+      var srcs = [d.fallGold, d.fallGreen];
+      for (var i = 0; i < 14; i++) {
+        var c = document.createElement('img');
+        var size = 22 + Math.random() * 20;
+        c.className = 'fall-coin';
+        c.alt = '';
+        c.setAttribute('aria-hidden', 'true');
+        c.src = srcs[i % 2] || '';
+        c.style.width = size + 'px';
+        c.style.left = (Math.random() * 92 + 2) + '%';
+        c.style.animationDelay = (Math.random() * 0.9).toFixed(2) + 's';
+        c.style.animationDuration = (1.7 + Math.random() * 1.1).toFixed(2) + 's';
+        hideBroken(c);
+        popup.appendChild(c);
+      }
+      later(function () {
+        Array.prototype.slice.call(popup.querySelectorAll('.fall-coin')).forEach(function (c) { c.remove(); });
+      }, 4200);
+    }
+
+    function boom() {
+      flash.classList.remove('show');
+      void flash.offsetWidth;
+      flash.classList.add('show');
+      spawnCoins();
+    }
+
+    function closeModal() {
+      if (isPlaying) return;
+      clearTimers();
+      if (root.cleanup) root.cleanup();
+      try { sessionStorage.setItem('yb_game', '1'); } catch (e) {}
+      root.remove();
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+
+    function wireCommon() {
+      Array.prototype.slice.call(root.querySelectorAll('.js-close-img')).forEach(function (img) { img.src = d.close || ''; });
+      q('.bg-photo').src = d.bgPlay || '';
+      preload(d.bgPlay); preload(d.fallGold); preload(d.fallGreen);
+      buildSnow();
+      closeButtons.forEach(function (button) {
+        button.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeModal(); });
+      });
+      if (cta) cta.addEventListener('click', function (e) { e.preventDefault(); closeModal(); });
+    }
+
+    var skyEl = q('[data-role=sky]');
+    var santaEl = q('[data-role=santa]');
+    var frameEl = q('[data-role=frame]');
+    var shutterEl = q('[data-role=shutter]');
+    var noteEl = q('[data-role=note]');
+    var snapBtn = q('[data-role=snap-btn]');
+    var pOn = q('[data-role=p-on]');
+    var hits = 0;
+    var misses = 0;
+    var busy = false;
+    var done = false;
+    var raf = 0;
+    var lastTs = 0;
+    var shots = [];
+    var S = { x: -60, y: 130, dir: 1, speed: 150, baseY: 130, phase: 0, active: false };
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function spawn() {
+      S.dir = Math.random() < 0.5 ? 1 : -1;
+      S.x = S.dir === 1 ? -55 : SKY_W + 55;
+      S.baseY = rand(98, 162);
+      S.speed = 140 + hits * 30 + rand(0, 30);
+      S.phase = rand(0, 6.28);
+      S.active = true;
+      santaEl.style.setProperty('--dir', S.dir);
+      place();
+    }
+
+    function place() {
+      S.y = S.baseY + Math.sin(S.phase) * 12;
+      santaEl.style.transform = 'translate(' + S.x.toFixed(1) + 'px,' + S.y.toFixed(1) + 'px)';
+    }
+
+    function tol() { return misses >= 2 ? 24 : (misses >= 1 ? 10 : 0); }
+
+    function inFrame(t) {
+      return S.x >= FR.x - t && S.x <= FR.x + FR.w + t && S.y >= FR.y - t && S.y <= FR.y + FR.h + t;
+    }
+
+    function loop(ts) {
+      var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
+      lastTs = ts;
+      if (S.active) {
+        S.x += S.dir * S.speed * dt;
+        S.phase += dt * 3;
+        place();
+        frameEl.classList.toggle('is-lock', inFrame(tol()));
+        if (S.x > SKY_W + 70 || S.x < -70) spawn();
+      }
+      raf = requestAnimationFrame(loop);
+    }
+
+    function retrigger(el, cls) {
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+    }
+
+    function setProgress() {
+      pOn.style.clipPath = 'inset(0 ' + LIT_INSET[hits] + '% 0 0)';
+    }
+
+    function say(text, color) {
+      noteEl.textContent = text;
+      noteEl.style.color = color;
+      retrigger(noteEl, 'is-on');
+    }
+
+    function buildShots() {
+      var pics = [q('.pola.p1 .pic'), q('.pola.p3 .pic'), q('.pola.p2 .pic')];
+      var sc = 0.84;
+      pics.forEach(function (pic, i) {
+        var sh = shots[i];
+        if (!sh) return;
+        var art = d.santa ? '<img src="' + d.santa + '" alt="">' : '<b>🎅</b>';
+        pic.innerHTML = '<div class="shot" style="transform: translate(' + (41 - 180 * sc).toFixed(1) + 'px, ' + (42 - 282 * sc).toFixed(1) + 'px) scale(' + sc + ');">'
+          + '<img class="shot-bg" src="' + (d.bgPlay || '') + '" alt=""><span class="shot-tint"></span>'
+          + '<span class="shot-santa" style="left: ' + (22 + sh.x - 40).toFixed(1) + 'px; top: ' + (152 + sh.y - 40).toFixed(1) + 'px; transform: scaleX(' + sh.dir + ');">' + art + '</span></div>';
+      });
+    }
+
+    function finish() {
+      done = true;
+      isPlaying = true;
+      popup.classList.add('is-playing');
+      later(function () { boom(); }, 400);
+      later(function () {
+        q('.win-flavor').textContent = FLAVORS[Math.floor(Math.random() * FLAVORS.length)];
+        buildShots();
+        screenPlay.classList.remove('visible');
+        screenWin.classList.add('visible');
+        popup.classList.remove('is-playing');
+        isPlaying = false;
+      }, 1500);
+    }
+
+    function snap(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (busy || done || !S.active) return;
+      retrigger(shutterEl, 'is-on');
+      if (inFrame(tol()) || misses >= 3) {
+        busy = true;
+        S.active = false;
+        misses = 0;
+        hits++;
+        shots.push({ x: S.x, y: S.y, dir: S.dir });
+        setProgress();
+        frameEl.classList.add('is-lock');
+        say(hits >= TOTAL ? 'Отлично!' : 'Есть! ' + hits + '/' + TOTAL, '#B3E4DA');
+        if (hits >= TOTAL) {
+          finish();
+        } else {
+          later(function () { frameEl.classList.remove('is-lock'); spawn(); busy = false; }, 800);
+        }
+      } else {
+        misses++;
+        busy = true;
+        retrigger(frameEl, 'is-miss');
+        say('Мимо! Ещё раз', '#ff8a6a');
+        later(function () { frameEl.classList.remove('is-miss'); busy = false; }, 350);
+      }
+    }
+
+    function reset() {
+      clearTimers();
+      hits = 0;
+      misses = 0;
+      shots = [];
+      busy = false;
+      done = false;
+      isPlaying = false;
+      popup.classList.remove('is-playing');
+      screenWin.classList.remove('visible');
+      screenPlay.classList.add('visible');
+      frameEl.classList.remove('is-lock', 'is-miss');
+      setProgress();
+      spawn();
+    }
+
+    q('[data-role=p-off]').src = d.progress || '';
+    pOn.src = d.progress || '';
+    q('[data-role=stage-bg]').src = d.bgPlay || '';
+    preload(d.progress);
+    var santaSrc = d.santa || '';
+    Array.prototype.slice.call(root.querySelectorAll('.js-santa')).forEach(function (img) {
+      if (!santaSrc) return;
+      img.addEventListener('load', function () { img.parentNode.classList.add('has-img'); });
+      img.addEventListener('error', function () { img.style.display = 'none'; });
+      img.src = santaSrc;
+    });
+    wireCommon();
+    Array.prototype.slice.call(root.querySelectorAll('img')).forEach(hideBroken);
+
+    skyEl.addEventListener('pointerdown', snap);
+    snapBtn.addEventListener('pointerdown', snap);
+    root.cleanup = function () { cancelAnimationFrame(raf); };
+    root.ppReset = reset;
+    raf = requestAnimationFrame(loop);
+    reset();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
 </body>
 </html>
