@@ -141,7 +141,7 @@
 
   /* HERO = фото-банер (текст вітання вже на картинці) */
   .hero { padding:0; background:none; color:var(--ink); overflow:visible; }
-  .hero-img { width:100%; height:clamp(150px, 31vw, 440px); object-fit:cover; object-position:center; }
+  .hero-img { cursor:zoom-in; width:100%; height:clamp(150px, 31vw, 440px); object-fit:cover; object-position:center; }
   .hero .intro { padding:26px 20px 6px; text-align:center; }
   .hero .intro p { font-family:'Caveat', cursive; font-size:clamp(25px,4.4vw,34px); line-height:1.25; max-width:660px; margin:0 auto 14px; color:var(--rose-d); }
   .hero .date { background:#fff; color:var(--rose-d); border:1px solid var(--line); box-shadow:0 6px 18px rgba(120,30,70,.10); backdrop-filter:none; }
@@ -375,13 +375,18 @@ document.addEventListener('click', e => {
 
 /* LIGHTBOX */
 let lbList = [], lbI = 0;
-function lbShow() { $('#lbi').src = lbList[lbI]; $('#lbc').textContent = (lbI + 1) + ' / ' + lbList.length; }
+function lbShow() {
+  $('#lbi').src = lbList[lbI];
+  const many = lbList.length > 1;
+  $('#lbc').textContent = many ? (lbI + 1) + ' / ' + lbList.length : '';
+  $('#lb .lp').style.display = $('#lb .ln').style.display = many ? '' : 'none';
+}
 function lbMove(d) { lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); }
 function lbClose() { $('#lb').classList.remove('open'); document.body.style.overflow = ''; }
 document.addEventListener('click', e => {
-  const im = e.target.closest('.strip img');
+  const im = e.target.closest('.strip img, .hero-img');
   if (im) {
-    lbList = [...im.parentElement.children].map(x => x.src);
+    lbList = im.classList.contains('hero-img') ? [im.src] : [...im.parentElement.children].map(x => x.src);
     lbI = lbList.indexOf(im.src); lbShow();
     $('#lb').classList.add('open'); document.body.style.overflow = 'hidden';
   }
