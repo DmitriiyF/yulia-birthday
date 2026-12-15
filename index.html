@@ -192,7 +192,7 @@
   <div class="modal pw">
     <h3>🔒 Секретна ціна</h3>
     <div style="color:#7a6670;font-size:14px">Введи пароль, щоб побачити ціни</div>
-    <input id="pwin" type="text" autocomplete="off" autocapitalize="off" placeholder="пароль англійською">
+    <input id="pwin" type="text" autocomplete="off" autocapitalize="off" placeholder="пароль">
     <div class="err" id="pwerr"></div>
     <div class="acts"><button class="btn ghost" id="pwno">Скасувати</button><button class="btn" id="pwok">Відкрити</button></div>
   </div>
@@ -352,7 +352,7 @@ function unlockPrices() {
 if (sessionStorage.getItem('yb_pw')) unlockPrices();
 function tryPw() {
   if (PW_OK.includes(norm($('#pwin').value))) { $('#pwov').classList.remove('open'); unlockPrices(); }
-  else { $('#pwerr').textContent = 'Не той пароль 🙈 Підказка: ім’я + слово «бомба», англійськими літерами'; }
+  else { $('#pwerr').textContent = 'Не той пароль 🙈'; }
 }
 $('#pwok').onclick = tryPw;
 $('#pwno').onclick = () => $('#pwov').classList.remove('open');
