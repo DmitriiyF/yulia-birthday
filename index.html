@@ -109,12 +109,13 @@
   .done p { font-family:'Caveat', cursive; font-size:28px; margin:8px 0; line-height:1.2; }
 
   /* TABS */
-  .tabs { display:flex; gap:6px; background:#fff; border-radius:50px; padding:6px; margin:26px auto 0; max-width:480px; box-shadow:0 8px 24px rgba(120,30,70,.12); position:sticky; top:10px; z-index:40; }
+  .tabs { display:flex; gap:6px; background:#fff; border-radius:50px; padding:6px; margin:26px auto 0; max-width:640px; box-shadow:0 8px 24px rgba(120,30,70,.12); position:sticky; top:10px; z-index:40; }
   .tab { flex:1; border:0; cursor:pointer; border-radius:40px; padding:12px 10px; font-family:'Nunito', sans-serif; font-weight:800; font-size:15px; color:var(--muted); background:transparent; transition:.25s; }
   .tab i { font-style:normal; display:inline-block; min-width:20px; padding:0 6px; margin-left:4px; border-radius:20px; font-size:12px; background:#f0dfe0; color:var(--rose-d); }
   .tab.on { color:#fff; background:linear-gradient(135deg,var(--rose),#ef7a5a); box-shadow:0 6px 16px rgba(212,70,127,.35); }
   .tab.on i { background:rgba(255,255,255,.3); color:#fff; }
   .panel[hidden] { display:none; }
+  @media (max-width:520px){ .tab{ font-size:13px; padding:11px 4px; } .tab i{ padding:0 5px; margin-left:2px; } }
   .panel { animation: yb-fade .35s ease; }
   @keyframes yb-fade { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
 
@@ -172,18 +173,25 @@
   <div class="tabs" id="tabs" role="tablist">
     <button class="tab on" data-t="rest" role="tab">🍽 Ресторани <i id="tr">0</i></button>
     <button class="tab" data-t="acts" role="tab">🎨 Активності <i id="ta">0</i></button>
+    <button class="tab" data-t="quest" role="tab">🗝 Квести <i id="tq">0</i></button>
   </div>
 
   <section class="panel" id="p-rest">
-  <div class="sec-h"><h2>Ресторани</h2><span>5 місць, де точно є що спробувати</span></div>
+  <div class="sec-h"><h2>Ресторани</h2><span>7 місць, де точно є що спробувати</span></div>
   <div class="note25">⚠️ 25.12 це Різдво, тож стіл треба бронювати заздалегідь. У BAO і NAM того вечора різдвяні ужини, у карточках є деталі.</div>
   <div class="grid" id="rest"></div>
   </section>
 
   <section class="panel" id="p-acts" hidden>
   <div class="sec-h"><h2>Активності</h2><span>сертифікати «для двох» на bodo.ua</span></div>
-  <div class="note25">ℹ️ Для кожної активності дату й час обираємо вже після сертифіката. Для двох позицій на 25.12 зараз немає вільних слотів, це відмічено в карточках.</div>
+  <div class="note25">ℹ️ Дату й час обираємо після покупки сертифіката. Слоти на 25.12 я перевіряв 15.12, остаточне підтвердження приходить після бронювання.</div>
   <div class="grid" id="acts"></div>
+  </section>
+
+  <section class="panel" id="p-quest" hidden>
+  <div class="sec-h"><h2>Квести</h2><span>гра на двох, де треба думати разом</span></div>
+  <div class="note25">🗝 Слоти на 25.12 я перевіряв 15.12, бронюється на сайті квесту. Рекомендую обирати час заздалегідь.</div>
+  <div class="grid" id="quest"></div>
   </section>
 </main>
 
@@ -260,7 +268,23 @@ const RESTS = [
     dishes:[['Качка Веллінгтон','925 ₴','фуа-гра, груша, грибне жу'],['Піца з в’яленою качкою і грушею','649 ₴','вершкова основа, пармезан'],['Тартар з в’яленої качки','599 ₴','соус тоннато, чіабата з паприкою'],['Аньолотті з телячими щічками','545 ₴','грибне жу'],['Фондан із солоною карамеллю','435 ₴','хіт у відгуках']],
     bday:'Про знижку/торт на ДР нічого не знайшов, питати в Instagram Direct або по телефону.',
     xmas:'Окремої програми на 25.12 не знайшов, працюють до 22:00. Місць обмаль, бронь у Direct.',
-    links:[['Меню','https://expz.menu/0fe6f42a-cc48-4be6-8024-8bb27594a90a'],['Instagram','https://www.instagram.com/chapter.kyiv/'],['Карта','https://www.google.com/maps/place/CHAPTER+Kyiv/@50.4642226,30.5101548,17z/data=!3m1!4b1!4m6!3m5!1s0x40d4cf8a8b63cb9b:0x5440b0d87957d70f!8m2!3d50.4642226!4d30.5101548'],['Бронь','https://app.takeuseat.in.ua/novella']] }
+    links:[['Меню','https://expz.menu/0fe6f42a-cc48-4be6-8024-8bb27594a90a'],['Instagram','https://www.instagram.com/chapter.kyiv/'],['Карта','https://www.google.com/maps/place/CHAPTER+Kyiv/@50.4642226,30.5101548,17z/data=!3m1!4b1!4m6!3m5!1s0x40d4cf8a8b63cb9b:0x5440b0d87957d70f!8m2!3d50.4642226!4d30.5101548'],['Бронь','https://app.takeuseat.in.ua/novella']] },
+
+  { id:'catch', name:'Catch', tag:'Морепродукти · Володимирська, 12', n:6,
+    vibe:'Темний дорогий інтер’єр: кришталеві люстри, дубовий паркет-ялинка, цегла з підсвіткою, оливкові дерева. Окремий зал з довгим столом і стінами з шампанським, акваріум з крабами й лобстерами. Дрес-код smart and elegant.',
+    meta:['🕒 Щодня 11–23','📞 044 344 71 82 · 044 334 30 15','🍾 390+ видів шампанського, Wine Spectator'],
+    dishes:[['Крудо з аргентинських креветок','995 ₴','з raw-бару'],['Велике плато морепродуктів','9650 ₴','сашимі, устриці, булоти, скампії, краб. На компанію'],['Устриці (8 сортів)','від 255 ₴','Gillardeau, Fin de Claire та інші, ціна за штуку'],['Морозиво з чорнилами каракатиці','325 ₴','з кунжутом']],
+    bday:'Про знижку чи торт на ДР нічого не знайшов, уточнювати по телефону.',
+    xmas:'У п’ятницю (а 25.12 це п’ятниця) в них традиційно Champagne Night, але саме на цю дату не підтверджено. Щомісяця Tuna Cutting. Бронь заздалегідь.',
+    links:[['Меню (PDF)','https://famiglia.com.ua/wp-content/uploads/Catch_Main_A4_ua-28-9.pdf'],['Instagram','https://www.instagram.com/catch.restaurant/'],['Карта','https://www.google.com/maps/search/?api=1&query=Catch+Seafood+Restaurant+Володимирська+12+Київ'],['Сайт і бронь','https://famiglia.com.ua/catch/']] },
+
+  { id:'elevato', name:'Elevato', tag:'Європейська й азійська · Дніпровський узвіз, 1', n:6,
+    vibe:'Світлий зал з хвилястою мармуровою стелею, колонами-«деревами» і панорамними вікнами: з-за столика видно Києво-Печерську лавру. Влітку тераса з видом на Дніпро, окремий темний віскі-рум з бронзовими стінами.',
+    meta:['🕒 Щодня 12–22','📞 097 957 43 07','⭐ 4,2 у Google (196 відгуків) · сервіс 10%'],
+    dishes:[['Вагю на хрусткий бріош','4200 ₴','гаряча закуска'],['Рол з крабом і чорною ікрою','2400 ₴','хрусткий'],['Карпачо з тунця та фуа-гра','1800 ₴','з raw-бару'],['Суп з королівським крабом','1900 ₴','авторський'],['Устриці Фін де Клер','250 ₴','за штуку, raw-бар']],
+    bday:'Про знижку чи торт на ДР нічого не знайшов, уточнювати по телефону.',
+    xmas:'Окремого меню чи режиму на 25.12 не знайшов, за Google 12–22. Бронь по телефону.',
+    links:[['Меню','https://elevato.placejoys.com/menu'],['Instagram','https://www.instagram.com/elevatorestaurant'],['Карта','https://www.google.com/maps/place/Elevato/@50.4406113,30.5524364,17z'],['Бронь','https://elevato.placejoys.com/menu']] }
 ];
 
 const ACTS = [
@@ -273,22 +297,29 @@ const ACTS = [
   { id:'parf', n:3, name:'Парфумерна дегустація для двох', price:'3300 ₴', dur:'1,5 год', rate:'5,00 · 23 відгуки',
     where:'Be Craft · вул. Софіївська, 6 (м. Майдан Незалежності)', desc:'Підбір ароматів під смаки, персональний парфумерний гардероб, 4 тестери по 3 мл кожному та презентаційний аромат на пам’ять.',
     note:'Запис щодня 10:00–18:30.', url:'https://www.bodo.ua/ua/go/parfumerna-dehustatsiya-2-15-hod-103289/' },
-  { id:'epox', n:4, name:'Картина з епоксидної смоли для двох', price:'3600 ₴', dur:'2 год', rate:'5,00 · 225 відгуків',
-    where:'Isaeva Gallery · вул. Володимирська, 18 (м. Золоті ворота)', desc:'Груповий майстер-клас: смола, фарби, пігменти, глітери. Створюєте власну картину 30 см, вона сохне до 3 днів у студії.',
-    note:'Фіксовані сесії. Станом на 15.12 були лише 16.12 і 22.12, на 25.12 слотів немає (можуть з’явитись).', warn:true, url:'https://www.bodo.ua/ua/go/stvorennya-kartyny-z-epoksydnoyi-smoly-2-2-hod-104663/' },
-  { id:'paint', n:5, name:'Живопис і вино для двох', price:'3200 ₴', dur:'3 год', rate:'4,96 · 130 відгуків',
-    where:'Isaeva Gallery · вул. Володимирська, 18 (м. Золоті ворота)', desc:'Теорія кольору, полотно 30×40, акрил або олія, по 2 келихи вина кожному та смаколики. Групове заняття до 8 осіб.',
-    note:'Фіксовані сесії. Зараз є лише 26.12 о 18:00, на 25.12 слота немає.', warn:true, url:'https://www.bodo.ua/ua/go/zhyvopys-i-vyno-2-3-hod-103256/' },
   { id:'pist', n:6, name:'Стрільба з пістолета для двох', price:'5700 ₴', dur:'1 год', rate:'4,98 · 313 відгуків',
     where:'ART Bullet · вул. О. Дашкевича, 20-А (м. Чернігівська)', desc:'Інструктаж і по 50 пострілів: 25 з GLOCK 17/19 (9×19) та 25 з GLOCK 21 (.45). Від 18 років.',
     note:'Запис щодня 10:00–18:00.', url:'https://www.bodo.ua/ua/go/strilba-z-pistoleta-2-po-50-postriliv-1-hod-103171/' },
   { id:'dj', n:7, name:'Майстер-клас DJ на вінілі для двох', price:'3600 ₴', dur:'2 год', rate:'4,90 · 70 відгуків',
     where:'PRODJ School · вул. Воздвиженська, 22 (м. Контрактова площа)', desc:'Історія скретчингу, робота з обладнанням, базові елементи на вінілі й практика з діджеєм.',
-    note:'Запис Пн–Чт 14–19, Пт–Сб 12–14. Нд вихідний.', url:'https://www.bodo.ua/ua/go/mayster-klas-dj-na-vinili-2-2-hod-103160/' }
+    note:'Запис Пн–Чт 14–19, Пт–Сб 12–14. Нд вихідний.', url:'https://www.bodo.ua/ua/go/mayster-klas-dj-na-vinili-2-2-hod-103160/' },
+  { id:'pot', img:'img/act-new/1.jpg', name:'Гончарство з випалом для двох', price:'3400 ₴', dur:'1,5 год', rate:'4,96 · 1 963 відгуки',
+    where:'Творча Кухня (Шулявська, Лівобережна, Позняки, Мінська) або KUST Ceramics (Контрактова пл.)', desc:'Індивідуальне заняття за гончарним колом: кожен робить свій виріб, студія сама висушить, випалить і покриє глазур\u2019ю. Готове заберете пізніше.',
+    note:'На 25.12 були вільні слоти (станом на 15.12), у різних студіях з 10:00 до 19:30.', url:'https://www.bodo.ua/ua/go/mayster-klas-honcharstva-z-vypalom-2-15-hod-102136/' },
+  { id:'tango', img:'img/act-new/2.jpg', name:'Аргентинське танго для двох', price:'1400 ₴', dur:'45 хв', rate:'4,98 · 292 відгуки',
+    where:'Big Dance · вул. Ігорівська, 12-Б (м. Поштова площа)', desc:'Індивідуальний урок з хореографом: розминка, базові кроки та міні-хореографія під музику.',
+    note:'На 25.12 були слоти 10:00–16:30 (станом на 15.12).', url:'https://www.bodo.ua/ua/go/mayster-klas-arhentynskoho-tanho-2-45-khv-101713/' },
+  { id:'petr', img:'img/act-new/3.jpg', name:'Петриківський розпис для двох', price:'1950 ₴', dur:'2 год', rate:'4,97 · 197 відгуків',
+    where:'Творча Кухня (Мінська, Шулявська, Лівобережна)', desc:'Фарби й пензлі в студії: кожен розписує дерев\u2019яну дошку 20×30 або ложку квітами та калиною і забирає з собою. Група до 8 осіб.',
+    note:'На 25.12 були слоти з 10:00 (станом на 15.12). Групове заняття.', url:'https://www.bodo.ua/ua/go/mayster-klas-petrykivskoho-rozpysu-2-2-hod-104251/' },
+  { id:'mosaic', img:'img/act-new/4.jpg', name:'Майстер-клас мозаїки для двох', price:'2000 ₴', dur:'до 3 год', rate:'4,96 · 67 відгуків',
+    where:'Творча Кухня (Мінська, Шулявська, Позняки, Лівобережна)', desc:'Усі матеріали в студії: кожен прикрашає рамку для фото або підставку під гаряче камінцями, плиткою чи смальтою. Група до 8 осіб.',
+    note:'На 25.12 були слоти з 10:00 (станом на 15.12). Групове заняття.', url:'https://www.bodo.ua/ua/go/mayster-klas-mozayiky-2-do-3-hod-102868/' }
 ];
 
 const $ = s => document.querySelector(s);
-const state = JSON.parse(localStorage.getItem('yb_sel') || '{"r":[],"a":[]}');
+const state = JSON.parse(localStorage.getItem('yb_sel') || '{"r":[],"a":[],"q":[]}');
+state.q = state.q || [];
 const save = () => localStorage.setItem('yb_sel', JSON.stringify(state));
 
 function gal(dir, n, badge, warn) {
@@ -319,7 +350,7 @@ function renderRests() {
 function renderActs() {
   $('#acts').innerHTML = ACTS.map(a => `
     <article class="card act" data-k="a" data-id="${a.id}">
-      ${gal('act', 0, '', false).replace('<div class="strip"></div>', `<div class="strip"><img loading="lazy" src="img/act/${a.n}.jpg" alt=""></div>`)}
+      ${gal('act', 0, '', false).replace('<div class="strip"></div>', `<div class="strip"><img loading="lazy" src="${a.img || ('img/act/' + a.n + '.jpg')}" alt=""></div>`)}
       <div class="body">
         <div><h3>${a.name}</h3><div class="sub">📍 ${a.where}</div></div>
         <div class="chips"><button class="lockwrap" data-lock="1" aria-label="Показати ціну"><span class="price lk">${a.price}</span></button><span class="chip">⏱ ${a.dur}</span><span class="chip rate">★ ${a.rate}</span></div>
@@ -331,16 +362,52 @@ function renderActs() {
     </article>`).join('');
 }
 
+const QUESTS = [
+  { id:'hp', img:'img/quest/1.jpg', name:'Гаррі Поттер: Подорож в Неверленд', price:'2300 ₴', dur:'75 хв', players:'2–6', rate:'4,98 · 129 відгуків',
+    where:'Anabioz Quest · пров. Шевченка, 4 (м. Майдан Незалежності)', desc:'Чарівний квест: портал з платформи 9¾ працює в один бік, треба повернути чарівникам палички. Декорації й антураж, без страху і без актора. Складність висока.',
+    note:'25.12 були слоти 11:00–21:30 (станом на 15.12). Ціна за команду, для двох та сама; 21:30 дорожче (2900 ₴). Передоплата 700 ₴, іменинникам знижка 200 ₴ (за 7 днів до/після ДР). Від 12 років.', url:'https://questroom.com.ua/304/harry-potter-travel-to-neverland' },
+  { id:'sub', img:'img/quest/4.jpg', name:'20 000 льє під водою', price:'2300 ₴', dur:'60 хв', players:'2–6', rate:'4,99 · 103 відгуки',
+    where:'Ексодус · просп. Івасюка, 7 (м. Оболонь)', desc:'Пригода на борту підводного човна «Наутілус»: каюта, ілюмінатори, головоломки. Романтично-пригодницький, без страху. Складність висока.',
+    note:'25.12 були слоти 10:30–21:00 (станом на 15.12). Ціна за команду, для двох та сама; 21:00 дорожче (2900 ₴). Передоплати немає. Від 12 років.', url:'https://questroom.com.ua/421/20000-leagues-under-the-sea' },
+  { id:'dinner', img:'img/quest/3.jpg', name:'Фінальна вечеря', price:'2300 ₴', dur:'60 хв', players:'2–6', rate:'4,97 · 81 відгук',
+    where:'Ексодус · просп. Івасюка, 7 (м. Оболонь)', desc:'Містичний детектив: вечеря з привидами, таємниці й загадки. Атмосферно, легкий переляк, без актора.',
+    note:'25.12 були слоти 10:45–21:15 (станом на 15.12). Ціна за команду, для двох та сама; 21:15 дорожче (2900 ₴). Передоплати немає. Від 14 років.', url:'https://questroom.com.ua/421/the-final-lunch' },
+  { id:'interr', img:'img/quest/2.jpg', name:'Кімната допиту 24', price:'2300 ₴', dur:'60 хв', players:'1–5', rate:'4,97 · 124 відгуки',
+    where:'Anabioz Quest · пров. Шевченка, 4 (м. Майдан Незалежності)', desc:'Детектив-розслідування: тебе підставили, треба знайти докази й вибратися з допитної. Найлегший за складністю, добре для двох.',
+    note:'25.12 були слоти 10:30–21:00 (станом на 15.12). Ціна за команду; 21:00 дорожче (2900 ₴). Передоплата 700 ₴. Українська й англійська. Від 14 років.', url:'https://questroom.com.ua/304/komnata-doprosa-kiev' },
+  { id:'bank', img:'img/quest/5.jpg', name:'Ва-Банк: пограбування на Майдані', price:'2300 ₴', dur:'90 хв', players:'2–6', rate:'4,97 · 121 відгук',
+    where:'Anabioz Quest · пров. Шевченка, 4 (м. Майдан Незалежності)', desc:'Технологічне пограбування банку: сейфи, лазери, командна робота. Без страху, але найскладніший (5/5), для досвідчених.',
+    note:'25.12 були слоти 10:30–20:30 (станом на 15.12). Ціна за команду; 20:30 дорожче (2900 ₴). Передоплата 700 ₴. Від 16 років.', url:'https://questroom.com.ua/304/va-bank-kiev' },
+  { id:'templ', img:'img/quest/6.jpg', name:'Тамплієри (містична легенда)', price:'1200 ₴', dur:'70 хв', players:'2–10', rate:'4,96 · 7 відгуків',
+    where:'7quests · Гідропарк (м. Гідропарк)', desc:'Антуражна пригода з містичною легендою про тамплієрів, одна кімната, легкий переляк, без актора. Найбюджетніший, помірна складність.',
+    note:'25.12 були слоти 12:00–21:00 (станом на 15.12). Ціна за команду; 21:00 дорожче (1500 ₴). Передоплати немає. Відгуків мало, бо квест новий.', url:'https://questroom.com.ua/470/tampliers-kiev' }
+];
+
+function renderQuests() {
+  $('#quest').innerHTML = QUESTS.map(x => `
+    <article class="card act" data-k="q" data-id="${x.id}">
+      <div class="gal"><div class="strip"><img loading="lazy" src="${x.img}" alt=""></div></div>
+      <div class="body">
+        <div><h3>${x.name}</h3><div class="sub">📍 ${x.where}</div></div>
+        <div class="chips"><button class="lockwrap" data-lock="1" aria-label="Показати ціну"><span class="price lk">${x.price}</span></button><span class="chip">⏱ ${x.dur}</span><span class="chip">👥 ${x.players}</span>${x.rate ? `<span class="chip rate">★ ${x.rate}</span>` : ''}</div>
+        <p class="vibe">${x.desc}</p>
+        <div class="info xm">🗓 ${x.note}</div>
+        <div class="links"><a href="${x.url}" target="_blank" rel="noopener">Сторінка квесту</a></div>
+        <button class="add"></button>
+      </div>
+    </article>`).join('');
+}
+
 function sync() {
   document.querySelectorAll('.card').forEach(c => {
     const list = state[c.dataset.k], on = list.includes(c.dataset.id);
     c.classList.toggle('on', on);
     c.querySelector('.add').textContent = on ? '✓ В кошику (натисни, щоб прибрати)' : (c.dataset.k === 'r' ? '＋ Хочу сюди' : '＋ Хочу це');
   });
-  const r = state.r.length, a = state.a.length, bar = $('#bar');
-  bar.classList.toggle('show', r + a > 0);
-  $('#barTxt').innerHTML = `🍽 ${r} · 🎨 ${a}<small>${r + a ? 'Обрано бажань: ' + (r + a) : ''}</small>`;
-  $('#tr').textContent = r; $('#ta').textContent = a;
+  const r = state.r.length, a = state.a.length, q = state.q.length, bar = $('#bar');
+  bar.classList.toggle('show', r + a + q > 0);
+  $('#barTxt').innerHTML = `🍽 ${r} · 🎨 ${a} · 🗝 ${q}<small>${r + a + q ? 'Обрано бажань: ' + (r + a + q) : ''}</small>`;
+  $('#tr').textContent = r; $('#ta').textContent = a; $('#tq').textContent = q;
   save();
 }
 
@@ -349,6 +416,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
   $('#p-rest').hidden = t.dataset.t !== 'rest';
   $('#p-acts').hidden = t.dataset.t !== 'acts';
+  $('#p-quest').hidden = t.dataset.t !== 'quest';
   window.scrollTo({ top: $('#tabs').offsetTop - 10, behavior: 'smooth' });
 }));
 
@@ -426,7 +494,7 @@ document.addEventListener('scroll', e => {
   }
 }, true);
 
-const nameOf = (k, id) => (k === 'r' ? RESTS : ACTS).find(x => x.id === id).name;
+const nameOf = (k, id) => ({ r: RESTS, a: ACTS, q: QUESTS }[k]).find(x => x.id === id).name;
 
 function openCart() {
   const row = (k, id) => `<div class="sel"><span>${nameOf(k, id)}</span><button data-k="${k}" data-id="${id}" aria-label="Прибрати">✕</button></div>`;
@@ -434,6 +502,7 @@ function openCart() {
     <h3>Твої бажання 💌</h3>
     <h5>Ресторани</h5>${state.r.map(id => row('r', id)).join('') || '<div class="empty">Ще нічого, додай із картинок вище</div>'}
     <h5>Активності</h5>${state.a.map(id => row('a', id)).join('') || '<div class="empty">Ще нічого</div>'}
+    <h5>Квести</h5>${state.q.map(id => row('q', id)).join('') || '<div class="empty">Ще нічого</div>'}
     <h5>Коментар (необов’язково)</h5>
     <textarea id="cm" placeholder="Що ще хочеш, з ким, коли зручно..."></textarea>
     <div class="acts"><button class="btn ghost" id="close">Назад</button><button class="btn" id="send">Надіслати 🎁</button></div>`;
@@ -449,25 +518,27 @@ $('#ov').addEventListener('click', e => {
 
 function send() {
   const btn = $('#send');
-  if (!state.r.length && !state.a.length) { btn.textContent = 'Спочатку щось обери 🙂'; return; }
+  if (!state.r.length && !state.a.length && !state.q.length) { btn.textContent = 'Спочатку щось обери 🙂'; return; }
   btn.disabled = true; btn.textContent = 'Надсилаю…';
   const actName = id => { const a = ACTS.find(x => x.id === id); return `${a.name} (${a.price})`; };
+  const questLabel = id => { const x = QUESTS.find(y => y.id === id); return `${x.name} (${x.price})`; };
   const payload = {
     type: 'birthday',
     restaurants: state.r.map(id => nameOf('r', id)).join('; '),
-    activities: state.a.map(actName).join('; '),
+    activities: state.a.map(actName).concat(state.q.map(id => '\uD83D\uDDDD\uFE0F Квест: ' + questLabel(id))).join('; '),
     comment: ($('#cm').value || '').trim(),
-    total: state.r.length + state.a.length
+    total: state.r.length + state.a.length + state.q.length
   };
   fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
     .then(() => {
       $('#modal').innerHTML = `<div class="done"><div class="big">🎉</div><p>Дякую, Юлечка!</p><p style="font-size:24px;color:#7a6670">Твій вибір вже в мене. Скоро все забронюю ❤️</p><div class="acts"><button class="btn" id="close">Закрити</button></div></div>`;
-      state.r = []; state.a = []; sync();
+      state.r = []; state.a = []; state.q = []; sync();
     })
     .catch(() => { btn.disabled = false; btn.textContent = 'Не вийшло, спробуй ще раз'; });
 }
 
-renderRests(); renderActs(); sync();
+renderRests(); renderActs(); renderQuests(); sync();
+if (sessionStorage.getItem('yb_pw')) unlockPrices();
 </script>
 <!-- GAME -->
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
