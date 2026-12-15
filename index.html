@@ -139,6 +139,15 @@
   .lb .x { top:16px; right:16px; } .lb .lp { left:16px; top:50%; margin-top:-24px; } .lb .ln { right:16px; top:50%; margin-top:-24px; }
   .lb .lc { position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#fff; font-weight:800; font-size:14px; opacity:.85; }
 
+  /* HERO = фото-банер (текст вітання вже на картинці) */
+  .hero { padding:0; background:none; color:var(--ink); overflow:visible; }
+  .hero-img { width:100%; height:clamp(150px, 31vw, 440px); object-fit:cover; object-position:center; }
+  .hero .intro { padding:26px 20px 6px; text-align:center; }
+  .hero .intro p { font-family:'Caveat', cursive; font-size:clamp(25px,4.4vw,34px); line-height:1.25; max-width:660px; margin:0 auto 14px; color:var(--rose-d); }
+  .hero .date { background:#fff; color:var(--rose-d); border:1px solid var(--line); box-shadow:0 6px 18px rgba(120,30,70,.10); backdrop-filter:none; }
+  main .how { margin:20px auto 8px; }
+  @media (max-width:720px){ main .how{ margin-top:18px; } }
+
   footer { text-align:center; color:var(--muted); font-size:13px; padding:40px 16px 10px; }
   @media (max-width:720px){ .how{grid-template-columns:1fr; margin-top:-22px;} .grid{grid-template-columns:1fr;} .strip{height:240px;} }
 </style>
@@ -146,10 +155,11 @@
 <body>
 
 <header class="hero">
-  <small>25 грудня · Київ</small>
-  <h1>Юлечка, плануємо твій День народження! 🎂</h1>
-  <p>Я зібрав для тебе місця й активності. Тисни «+», обирай що до душі, і надсилай мені.</p>
-  <span class="date">🎁 Твій день, твій вибір</span>
+  <img class="hero-img" src="img/banner.jpg" alt="Юлечка, з днём рождения!">
+  <div class="intro">
+    <p>Я зібрав для тебе місця й активності. Тисни «+», обирай що до душі, і надсилай мені.</p>
+    <span class="date">🎁 25 грудня · Київ · твій день, твій вибір</span>
+  </div>
 </header>
 
 <main class="wrap">
