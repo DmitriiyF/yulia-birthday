@@ -118,10 +118,9 @@
   @keyframes yb-fade { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
 
   /* LOCKED PRICE */
-  .price.lk { cursor:pointer; filter:blur(7px); user-select:none; position:relative; transition:filter .4s; }
+  .price.lk { cursor:pointer; filter:blur(9px); user-select:none; position:relative; transition:filter .4s; }
   .lockwrap { position:relative; display:inline-flex; align-items:center; cursor:pointer; border:0; background:none; padding:0; font:inherit; }
-  .lockwrap::after { content:'🔒 тисни'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--rose-d); white-space:nowrap; }
-  .lockwrap.open { cursor:default; } .lockwrap.open::after { display:none; }
+  .lockwrap.open { cursor:default; }
   .lockwrap.open .price { filter:none; }
   .pw { text-align:center; } .pw h3 { font-size:26px; }
   .pw input { width:100%; border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; font-family:'Nunito', sans-serif; font-size:18px; text-align:center; outline:none; margin:10px 0 4px; }
