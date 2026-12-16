@@ -1757,34 +1757,24 @@ if (sessionStorage.getItem('yb_pw')) unlockPrices();
 
 
 <!-- MUSIC -->
-<div id="ytm" style="position:fixed;left:-9999px;top:0;width:200px;height:200px;pointer-events:none;opacity:0"></div>
+<audio id="bgm" src="audio/song.mp3" loop preload="auto"></audio>
 <button id="mbtn" aria-label="Звук" style="position:fixed;top:10px;right:10px;z-index:2147483000;width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(120,30,70,.25);font-size:20px;cursor:pointer;line-height:1">🔊</button>
 <script>
 (function () {
-  var VID = 'Ig5Isl39FUo', player = null, ready = false, wantOn = localStorage.getItem('yb_music') !== 'off', started = false;
-  var btn = document.getElementById('mbtn');
+  var a = document.getElementById('bgm'), btn = document.getElementById('mbtn');
+  var wantOn = localStorage.getItem('yb_music') !== 'off';
+  a.volume = 0.6;
   function paint() { btn.textContent = wantOn ? '🔊' : '🔇'; }
-  function apply() {
-    if (!ready) return;
-    if (wantOn) { player.unMute(); player.setVolume(60); player.playVideo(); started = true; }
-    else { player.pauseVideo(); }
-  }
+  function play() { var p = a.play(); if (p && p.catch) p.catch(function () {}); }
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
-    wantOn = !wantOn; localStorage.setItem('yb_music', wantOn ? 'on' : 'off'); paint(); apply();
+    wantOn = !wantOn; localStorage.setItem('yb_music', wantOn ? 'on' : 'off'); paint();
+    if (wantOn) play(); else a.pause();
   });
-  function first() { if (!started && wantOn) apply(); }
+  function first() { if (wantOn && a.paused) play(); }
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { document.addEventListener(ev, first, { capture: true, passive: true }); });
   paint();
-  var t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t);
-  window.onYouTubeIframeAPIReady = function () {
-    player = new YT.Player('ytm', { width: 200, height: 200, videoId: VID,
-      playerVars: { autoplay: 1, loop: 1, playlist: VID, controls: 0, playsinline: 1, rel: 0 },
-      events: { onReady: function () { ready = true; if (wantOn) { player.setVolume(60); player.playVideo(); setTimeout(function () { if (player.getPlayerState() !== 1) { player.mute(); player.playVideo(); } }, 800); } },
-        onStateChange: function (e) { if (e.data === 0) player.playVideo(); } } });
-  };
-  // если запустился в mute из-за autoplay-блока, первое касание включает звук
-  document.addEventListener('pointerdown', function () { if (ready && wantOn && player.isMuted && player.isMuted()) { player.unMute(); player.setVolume(60); player.playVideo(); } }, { capture: true, passive: true });
+  if (wantOn) play();
 })();
 </script>
 </body>
