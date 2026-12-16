@@ -177,6 +177,7 @@
 
   <div class="tabs" id="tabs" role="tablist">
     <button class="tab on" data-t="rest" role="tab">🍽 Ресторани <i id="tr">0</i></button>
+    <button class="tab" data-t="cafe" role="tab">🍰 Десерти <i id="tc">0</i></button>
     <button class="tab" data-t="acts" role="tab">🎨 Активності <i id="ta">0</i></button>
     <button class="tab" data-t="quest" role="tab">🗝 Квести <i id="tq">0</i></button>
   </div>
@@ -185,6 +186,12 @@
   <div class="sec-h"><h2>Ресторани</h2><span>7 місць з атмосферою для твого свята</span></div>
   <div class="note25">⚠️ 25.12 це Різдво, тож стіл треба бронювати заздалегідь. Умови на день народження й режим 25.12 уточнюю по телефону, у карточках є деталі.</div>
   <div class="grid" id="rest"></div>
+  </section>
+
+  <section class="panel" id="p-cafe" hidden>
+  <div class="sec-h"><h2>Десерти</h2><span>кава й солодке перед рестораном</span></div>
+  <div class="note25">🍰 Щоб зайти перед вечерею: гарна кава й десерти. Години 25.12 уточнюю в закладів.</div>
+  <div class="grid" id="cafe"></div>
   </section>
 
   <section class="panel" id="p-acts" hidden>
@@ -651,6 +658,222 @@ const RESTS = [
  }
 ];
 
+const CAFES = [
+ {
+  "id": "musse",
+  "name": "Músse",
+  "tag": "Французька кондитерська · Мала Житомирська, 17",
+  "n": 5,
+  "vibe": "Сучасна стильна кондитерська в центрі, поруч із Софійською. Мусові торти, еклери, тарти й макаронс, акцент на вишуканості.",
+  "meta": [
+   "🕒 Пт 9:00–21:00 (уточнити)",
+   "📞 095 424 04 88",
+   "⭐ 4,7 у Google (956 відгуків)"
+  ],
+  "dishes": [
+   [
+    "Мусові торти",
+    "уточнити",
+    "сезонна колекція"
+   ],
+   [
+    "Еклери",
+    "уточнити",
+    "авторські"
+   ],
+   [
+    "Тарти й макаронс",
+    "уточнити",
+    "французька класика"
+   ],
+   [
+    "Набір мусових десертів (6 шт)",
+    "1980 ₴",
+    "з різдвяної колекції"
+   ]
+  ],
+  "bday": "Торти на замовлення є. Чи є столики для посидіти й десерт на ДР, не з’ясовано, уточнювати.",
+  "xmas": "Режим 25.12 не знайшов. Зараз на сайті різдвяна колекція та штолени.",
+  "links": [
+   [
+    "Сайт",
+    "https://musse.com.ua"
+   ],
+   [
+    "Instagram",
+    "https://www.instagram.com/musseconfectionery/"
+   ],
+   [
+    "Карта",
+    "https://www.google.com/maps/search/?api=1&query=Músse+Мала+Житомирська+17+Київ"
+   ]
+  ]
+ },
+ {
+  "id": "honey",
+  "name": "Honey",
+  "tag": "Кондитерське кафе · Жилянська, 25",
+  "n": 5,
+  "vibe": "«Українське кондитерське мистецтво»: концептуальні десерти з грайливою подачею. Є келих вина до десерту, фільтр-кава в похвалах.",
+  "meta": [
+   "🕒 Пт 8:00–22:00",
+   "🌐 Бронь столика через сайт",
+   "⭐ 4,7 у Google (549 відгуків) · ще точки на Ярославовому Валу й Нижньому Валу"
+  ],
+  "dishes": [
+   [
+    "Квітка цитрусу",
+    "415 ₴",
+    "бестселер"
+   ],
+   [
+    "Кизиловий медівник",
+    "375 ₴",
+    "авторський"
+   ],
+   [
+    "Київ-Париж",
+    "365 ₴",
+    "десерт"
+   ],
+   [
+    "Баскський чизкейк",
+    "415 ₴",
+    "класика"
+   ],
+   [
+    "Вареники з вишнею",
+    "395 ₴",
+    "десертна версія"
+   ]
+  ],
+  "bday": "Бронь є, про свічку не знайшов. Торти на замовлення від 2000 ₴ (за даними статті, не перевірено).",
+  "xmas": "До Різдва мають панеттоне й штолени. Режим 25.12 уточнити. У відгуках бувають довгі очікування.",
+  "links": [
+   [
+    "Сайт й бронь",
+    "https://honeykyiv.com"
+   ],
+   [
+    "Instagram",
+    "https://www.instagram.com/honey_cafe/"
+   ],
+   [
+    "Карта",
+    "https://www.google.com/maps/search/?api=1&query=Honey+Жилянська+25+Київ"
+   ]
+  ]
+ },
+ {
+  "id": "eclair",
+  "name": "Éclair Little Artwork",
+  "tag": "Еклери-арт · Костельна, 6",
+  "n": 5,
+  "vibe": "Еклери як маленькі витвори мистецтва, акцент на подачі та вітрині. Кава теж хвалять у свіжому відгуку.",
+  "meta": [
+   "🕒 Пт 9:00–21:00 (уточнити)",
+   "📞 067 903 33 77",
+   "⭐ 4,8 у Google (1 436 відгуків)"
+  ],
+  "dishes": [
+   [
+    "Авторські еклери",
+    "уточнити",
+    "великий вибір смаків"
+   ],
+   [
+    "Подарункові набори еклерів",
+    "уточнити",
+    "сайт"
+   ]
+  ],
+  "bday": "Продають подарункові набори. Про посадку й свічку не знайшов, уточнювати.",
+  "xmas": "Режим 25.12 не знайшов.",
+  "links": [
+   [
+    "Сайт",
+    "https://arteclair.com"
+   ],
+   [
+    "Карта",
+    "https://www.google.com/maps/search/?api=1&query=Éclair+Little+Artwork+Костельна+6+Київ"
+   ]
+  ]
+ },
+ {
+  "id": "larks",
+  "name": "Larks & Owls",
+  "tag": "Кава й випічка · Прорізна, 18/1",
+  "n": 5,
+  "vibe": "Затишне старовинне кафе в кількох кроках від Хрещатика. Великий вибір десертів, вафлі, фірмові напої й айс-какао.",
+  "meta": [
+   "🕒 Пт 8:00–20:00",
+   "📞 095 941 08 13",
+   "⭐ 4,6 у Google (346 відгуків)"
+  ],
+  "dishes": [
+   [
+    "Десерти з вітрини",
+    "уточнити",
+    "великий вибір"
+   ],
+   [
+    "Вафлі",
+    "уточнити",
+    "на сніданок і до кави"
+   ],
+   [
+    "Айс-какао",
+    "уточнити",
+    "фірмовий напій"
+   ]
+  ],
+  "bday": "Не знайшов, уточнювати.",
+  "xmas": "Закривається о 20:00, тож перед вечерею. Режим 25.12 уточнити.",
+  "links": [
+   [
+    "Меню",
+    "https://larks-owls664.choiceqr.com"
+   ],
+   [
+    "Карта",
+    "https://www.google.com/maps/search/?api=1&query=Larks+Owls+Прорізна+18+Київ"
+   ]
+  ]
+ },
+ {
+  "id": "london",
+  "name": "Кав’ярня Лондон",
+  "tag": "Кав’ярня · Верхній Вал, 18 (Поділ)",
+  "n": 5,
+  "vibe": "Затишна цегляна кав’ярня на Подолі, «міні-подорож до Лондона з українським акцентом». Свіжі відгуки, добра кава.",
+  "meta": [
+   "🕒 Відкриваються о 9:00, години пт уточнити",
+   "📞 075 620 39 66",
+   "⭐ 4,7 у Google (1 793 відгуки)"
+  ],
+  "dishes": [
+   [
+    "Випічка й солодке",
+    "уточнити",
+    "назв не знайшов"
+   ],
+   [
+    "Pour-over, single-origin",
+    "уточнити",
+    "за старим джерелом"
+   ]
+  ],
+  "bday": "Не знайшов, уточнювати.",
+  "xmas": "Режим 25.12 не знайшов. Сайту й Instagram не знайшов.",
+  "links": [
+   [
+    "Карта",
+    "https://www.google.com/maps/search/?api=1&query=Кав’ярня+Лондон+Верхній+Вал+18+Київ"
+   ]
+  ]
+ }
+];
 const ACTS = [
  {
   "id": "boeing",
@@ -799,8 +1022,8 @@ const ACTS = [
 ];
 
 const $ = s => document.querySelector(s);
-const state = JSON.parse(localStorage.getItem('yb_sel') || '{"r":[],"a":[],"q":[]}');
-state.q = state.q || [];
+const state = JSON.parse(localStorage.getItem('yb_sel') || '{"r":[],"a":[],"q":[],"c":[]}');
+state.q = state.q || []; state.c = state.c || [];
 const save = () => localStorage.setItem('yb_sel', JSON.stringify(state));
 
 function gal(dir, n, badge, warn) {
@@ -810,9 +1033,11 @@ function gal(dir, n, badge, warn) {
   return `<div class="gal"><div class="strip">${imgs}</div>${arrows}${badge ? `<span class="badge ${warn ? 'warn' : ''}">${badge}</span>` : ''}</div>`;
 }
 
-function renderRests() {
-  $('#rest').innerHTML = RESTS.map(r => `
-    <article class="card" data-k="r" data-id="${r.id}">
+function renderRests() { renderPlaces(RESTS, '#rest', 'r'); }
+function renderCafes() { renderPlaces(CAFES, '#cafe', 'c'); }
+function renderPlaces(LIST, SEL, K) {
+  $(SEL).innerHTML = LIST.map(r => `
+    <article class="card" data-k="${K}" data-id="${r.id}">
       ${gal(r.id, r.n, '🍽 ' + r.name)}
       <div class="body">
         <div><h3>${r.name}</h3><div class="sub">${r.tag}</div></div>
@@ -1191,12 +1416,12 @@ function sync() {
   document.querySelectorAll('.card').forEach(c => {
     const list = state[c.dataset.k], on = list.includes(c.dataset.id);
     c.classList.toggle('on', on);
-    c.querySelector('.add').textContent = on ? '✓ В кошику (натисни, щоб прибрати)' : (c.dataset.k === 'r' ? '＋ Хочу сюди' : '＋ Хочу це');
+    c.querySelector('.add').textContent = on ? '✓ В кошику (натисни, щоб прибрати)' : (c.dataset.k === 'r' || c.dataset.k === 'c' ? '＋ Хочу сюди' : '＋ Хочу це');
   });
-  const r = state.r.length, a = state.a.length, q = state.q.length, bar = $('#bar');
-  bar.classList.toggle('show', r + a + q > 0);
-  $('#barTxt').innerHTML = `🍽 ${r} · 🎨 ${a} · 🗝 ${q}<small>${r + a + q ? 'Обрано бажань: ' + (r + a + q) : ''}</small>`;
-  $('#tr').textContent = r; $('#ta').textContent = a; $('#tq').textContent = q;
+  const r = state.r.length, a = state.a.length, q = state.q.length, cf = state.c.length, bar = $('#bar'), tot = r + a + q + cf;
+  bar.classList.toggle('show', tot > 0);
+  $('#barTxt').innerHTML = `🍽 ${r} · 🍰 ${cf} · 🎨 ${a} · 🗝 ${q}<small>${tot ? 'Обрано бажань: ' + tot : ''}</small>`;
+  $('#tr').textContent = r; $('#ta').textContent = a; $('#tq').textContent = q; $('#tc').textContent = cf;
   save();
 }
 
@@ -1204,6 +1429,7 @@ function sync() {
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
   $('#p-rest').hidden = t.dataset.t !== 'rest';
+  $('#p-cafe').hidden = t.dataset.t !== 'cafe';
   $('#p-acts').hidden = t.dataset.t !== 'acts';
   $('#p-quest').hidden = t.dataset.t !== 'quest';
   window.scrollTo({ top: $('#tabs').offsetTop - 10, behavior: 'smooth' });
@@ -1283,13 +1509,14 @@ document.addEventListener('scroll', e => {
   }
 }, true);
 
-const nameOf = (k, id) => ({ r: RESTS, a: ACTS, q: QUESTS }[k]).find(x => x.id === id).name;
+const nameOf = (k, id) => ({ r: RESTS, a: ACTS, q: QUESTS, c: CAFES }[k]).find(x => x.id === id).name;
 
 function openCart() {
   const row = (k, id) => `<div class="sel"><span>${nameOf(k, id)}</span><button data-k="${k}" data-id="${id}" aria-label="Прибрати">✕</button></div>`;
   $('#modal').innerHTML = `
     <h3>Твої бажання 💌</h3>
     <h5>Ресторани</h5>${state.r.map(id => row('r', id)).join('') || '<div class="empty">Ще нічого, додай із картинок вище</div>'}
+    <h5>Десерти</h5>${state.c.map(id => row('c', id)).join('') || '<div class="empty">Ще нічого</div>'}
     <h5>Активності</h5>${state.a.map(id => row('a', id)).join('') || '<div class="empty">Ще нічого</div>'}
     <h5>Квести</h5>${state.q.map(id => row('q', id)).join('') || '<div class="empty">Ще нічого</div>'}
     <h5>Коментар (необов’язково)</h5>
@@ -1307,26 +1534,26 @@ $('#ov').addEventListener('click', e => {
 
 function send() {
   const btn = $('#send');
-  if (!state.r.length && !state.a.length && !state.q.length) { btn.textContent = 'Спочатку щось обери 🙂'; return; }
+  if (!state.r.length && !state.a.length && !state.q.length && !state.c.length) { btn.textContent = 'Спочатку щось обери 🙂'; return; }
   btn.disabled = true; btn.textContent = 'Надсилаю…';
   const actName = id => { const a = ACTS.find(x => x.id === id); return `${a.name} (${a.price})`; };
   const questLabel = id => { const x = QUESTS.find(y => y.id === id); return `${x.name} (${x.price})`; };
   const payload = {
     type: 'birthday',
-    restaurants: state.r.map(id => nameOf('r', id)).join('; '),
+    restaurants: state.r.map(id => nameOf('r', id)).concat(state.c.map(id => '\uD83C\uDF70 Десерти: ' + nameOf('c', id))).join('; '),
     activities: state.a.map(actName).concat(state.q.map(id => '\uD83D\uDDDD\uFE0F Квест: ' + questLabel(id))).join('; '),
     comment: ($('#cm').value || '').trim(),
-    total: state.r.length + state.a.length + state.q.length
+    total: state.r.length + state.a.length + state.q.length + state.c.length
   };
   fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
     .then(() => {
       $('#modal').innerHTML = `<div class="done"><div class="big">🎉</div><p>Дякую, Юлечка!</p><p style="font-size:24px;color:#7a6670">Твій вибір вже в мене. Скоро все забронюю ❤️</p><div class="acts"><button class="btn" id="close">Закрити</button></div></div>`;
-      state.r = []; state.a = []; state.q = []; sync();
+      state.r = []; state.a = []; state.q = []; state.c = []; sync();
     })
     .catch(() => { btn.disabled = false; btn.textContent = 'Не вийшло, спробуй ще раз'; });
 }
 
-renderRests(); renderActs(); renderQuests(); renderGenres(); sync();
+renderRests(); renderCafes(); renderActs(); renderQuests(); renderGenres(); sync();
 if (sessionStorage.getItem('yb_pw')) unlockPrices();
 </script>
 <!-- GAME -->
