@@ -125,7 +125,7 @@
   @keyframes yb-fade { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
 
   /* LOCKED PRICE */
-  .price.lk { cursor:pointer; filter:blur(9px); user-select:none; position:relative; transition:filter .4s; }
+  .price.lk { cursor:pointer; filter:none; user-select:none; position:relative; transition:filter .4s; }
   .lockwrap { position:relative; display:inline-flex; align-items:center; cursor:pointer; border:0; background:none; padding:0; font:inherit; }
   .lockwrap.open { cursor:default; }
   .lockwrap.open .price { filter:none; }
@@ -2588,7 +2588,7 @@ function send() {
 }
 
 renderRests(); renderCafes(); renderActs(); renderQuests(); renderGenres(); sync();
-if (sessionStorage.getItem('yb_pw')) unlockPrices();
+unlockPrices();
 </script>
 <!-- GAME -->
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
